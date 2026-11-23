@@ -1,0 +1,152 @@
+# Level Up RPG — CodeWash
+
+Jeu éducatif React + Electron (« Level Up RPG ») reçu « vibe-codé », repris par l'équipe **Code Wash Inc.** pour le stabiliser, le tester et le rendre maintenable (projet EPITECH B-ING-300).
+
+> État actuel : **phase 0** du plan de refonte. Le code est celui reçu, sans modification fonctionnelle. Voir [`docs/DEBT.md`](docs/DEBT.md).
+
+---
+
+## Sommaire
+
+1. [Prérequis](#1-prérequis)
+2. [Installation](#2-installation)
+3. [Lancer le jeu](#3-lancer-le-jeu)
+4. [Scripts disponibles](#4-scripts-disponibles)
+5. [Structure du dépôt](#5-structure-du-dépôt)
+6. [Problèmes connus au lancement](#6-problèmes-connus-au-lancement)
+7. [Contribuer](#7-contribuer)
+8. [Documentation](#8-documentation)
+
+---
+
+## 1. Prérequis
+
+| Outil | Version | Vérifier |
+|---|---|---|
+| Node.js | **20 ou plus** (version utilisée par la CI : 20 ; testé aussi en 22) | `node -v` |
+| npm | fourni avec Node | `npm -v` |
+| Git | toute version récente | `git --version` |
+| Navigateur | **Chromium** (Chrome, Edge, Opera) pour la reconnaissance vocale | — |
+
+Installation de Node :
+
+- **macOS** : `brew install node@20` ou via [nvm](https://github.com/nvm-sh/nvm) : `nvm install 20`
+- **Windows** : installeur sur [nodejs.org](https://nodejs.org/) (version LTS)
+- **Linux** : `nvm install 20`
+
+> Le jeu a été conçu pour Windows, mais il se lance aussi sous macOS et Linux en mode web et en mode Electron. Seul l'exécutable `.exe` portable est propre à Windows.
+
+## 2. Installation
+
+```bash
+git clone <url-du-depot>
+cd B-ING-300-PAR-3-1-codewash-8
+npm ci
+```
+
+`npm ci` installe exactement les versions de `package-lock.json` (préférer `npm ci` à `npm install` pour un résultat reproductible).
+
+## 3. Lancer le jeu
+
+### Mode web (développement) — recommandé
+
+```bash
+npm run dev
+```
+
+Ouvrir l'URL affichée (par défaut <http://localhost:5173>) dans **Chrome ou Edge**. Le rechargement à chaud est actif.
+
+### Mode desktop (Electron)
+
+```bash
+npm run electron:dev
+```
+
+Construit le jeu dans `dist/` puis ouvre une fenêtre Electron 1280×720.
+
+### Exécutable Windows portable
+
+```bash
+npm run electron:build
+```
+
+Produit `release/LevelUpRPG-Portable.exe`, à lancer par double-clic, sans installation. À lancer depuis Windows, ou récupérer l'artefact produit par la CI GitHub Actions.
+
+### Aperçu de la version de production
+
+```bash
+npm run build
+npm run preview
+```
+
+## 4. Scripts disponibles
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement Vite |
+| `npm run build` | Build de production dans `dist/` |
+| `npm run preview` | Sert le contenu de `dist/` |
+| `npm run lint` | Analyse ESLint |
+| `npm run electron:dev` | Build puis lancement dans Electron |
+| `npm run electron:build` | Build puis exécutable Windows portable dans `release/` |
+
+> **À venir (phase 0, D-05 / D-24)** : `npm test`, `npm run test:coverage`, `npm run format:check`.
+
+## 5. Structure du dépôt
+
+```
+.
+├── src/
+│   ├── main.jsx              # Point d'entrée React
+│   ├── App.jsx               # Orchestrateur : état, logique, persistance (God component, D-01)
+│   ├── components/           # Mini-jeux (skills/), tiroirs, modales, profil, UI
+│   ├── constants/            # Données du jeu : mobs, objets, succès
+│   └── utils/                # Logique de jeu, succès, son
+├── public/assets/            # Images, sons, thèmes
+├── electron/main.cjs         # Fenêtre desktop Electron
+├── docs/                     # Registre de dette, métriques, graphes
+├── .github/workflows/        # CI (build de l'exe Windows)
+└── CodeWash.pdf              # Sujet du projet
+```
+
+- **Persistance** : `localStorage` du navigateur (profils, progression). Pour repartir de zéro : bouton de réinitialisation du jeu, ou outils de développement → *Application* → *Local Storage* → effacer.
+- **Entrées/sorties** : audio (`utils/soundManager.js`), micro via Web Speech API (`docs/MICROPHONE_FEATURE.md`), horloge et aléatoire dispersés dans `App.jsx` et `SkillCard.jsx`.
+- La carte complète du code est dans [`docs/DEBT.md` § 3](docs/DEBT.md).
+
+## 6. Problèmes connus au lancement
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Le micro ne fonctionne pas (mini-jeu de lecture) | Web Speech API absente de Firefox et Safari | Utiliser Chrome ou Edge et autoriser l'accès au micro |
+| Pas de son au premier écran | Les navigateurs bloquent l'audio avant une interaction | Cliquer une fois dans la page |
+| `npm run electron:build` échoue sur macOS | La cible configurée est `portable` Windows x64 | Utiliser `npm run electron:dev` sur Mac ; construire l'exe sous Windows ou via la CI |
+| Erreur liée à `tailwindcss` sur une installation propre | `tailwindcss` n'est pas déclaré dans `package.json` (D-15) | Correctif prévu en phase 0 ; en attendant, `npm ci` récupère la dépendance de façon transitive |
+| Le dossier `venv/` apparaît dans le dépôt | Environnement Python sans rapport avec le jeu | À ignorer ; retrait prévu (D-27) |
+| Le menu est lent à s'afficher | Ressources lourdes chargées au démarrage | Connu, traité par la mission Performance |
+
+Vous rencontrez un autre problème ? Ouvrez une issue GitHub avec votre OS, `node -v` et le message d'erreur.
+
+## 7. Contribuer
+
+Règles de l'équipe (protocole Code Wash Inc.) :
+
+- **Aucun refactoring sans test** : figer d'abord le comportement par des tests de caractérisation.
+- **Une PR = une intention**, liée à un identifiant `D-xx` du [registre de dette](docs/DEBT.md), dont le statut est mis à jour dans la PR.
+- **Jamais de merge si la CI est rouge.**
+- Couverture : 100 % du code ajouté, au moins 80 % des lignes modifiées.
+- Messages de commit au format [Conventional Commits](https://www.conventionalcommits.org/) : `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
+- **Scout Rule** : laisser chaque fichier touché plus propre qu'avant.
+
+Branches : `main` protégée ; travail sur `feat/…`, `fix/…`, `refactor/D-xx-…`, `docs/…`.
+
+## 8. Documentation
+
+| Document | Contenu |
+|---|---|
+| [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette technique, métriques de référence, plan d'attaque |
+| [`docs/architecture.svg`](docs/architecture.svg) | Graphe des dépendances entre modules |
+| [`docs/metrics_loc.csv`](docs/metrics_loc.csv), [`docs/metrics_complexity.csv`](docs/metrics_complexity.csv) | Mesures brutes |
+| [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) | Fonctionnement de la reconnaissance vocale |
+| `docs/adr/` *(à venir)* | Architecture Decision Records |
+| `docs/RUNBOOK.md` *(à venir)* | Que faire en cas de panne |
+| `CHANGELOG.md` *(à venir)* | Différences entre la version reçue et la version livrée |
