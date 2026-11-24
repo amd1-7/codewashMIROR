@@ -90,7 +90,11 @@ npm run preview
 | `npm run electron:dev` | Build puis lancement dans Electron |
 | `npm run electron:build` | Build puis exécutable Windows portable dans `release/` |
 
-> **À venir (phase 0, D-05 / D-24)** : `npm test`, `npm run test:coverage`, `npm run format:check`.
+| `npm test` | Lance tous les tests une fois |
+| `npm run test:watch` | Relance les tests à chaque modification |
+| `npm run test:coverage` | Tests + rapport de couverture (`coverage/index.html`) |
+
+> **À venir (D-24)** : `npm run format:check`.
 
 ## 5. Structure du dépôt
 
@@ -121,7 +125,7 @@ npm run preview
 | Pas de son au premier écran | Les navigateurs bloquent l'audio avant une interaction | Cliquer une fois dans la page |
 | `npm run electron:build` échoue sur macOS | La cible configurée est `portable` Windows x64 | Utiliser `npm run electron:dev` sur Mac ; construire l'exe sous Windows ou via la CI |
 | Erreur liée à `tailwindcss` sur une installation propre | `tailwindcss` n'est pas déclaré dans `package.json` (D-15) | Correctif prévu en phase 0 ; en attendant, `npm ci` récupère la dépendance de façon transitive |
-| Le dossier `venv/` apparaît dans le dépôt | Environnement Python sans rapport avec le jeu | À ignorer ; retrait prévu (D-27) |
+| Le dossier `venv/` apparaît dans le dépôt | Environnement Python sans rapport avec le jeu | À ignorer ; retiré du suivi git (D-22) |
 | Le menu est lent à s'afficher | Ressources lourdes chargées au démarrage | Connu, traité par la mission Performance |
 
 Vous rencontrez un autre problème ? Ouvrez une issue GitHub avec votre OS, `node -v` et le message d'erreur.
