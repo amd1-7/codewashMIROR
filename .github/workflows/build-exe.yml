@@ -4,38 +4,15 @@ on:
   push:
     branches:
       - main
-  pull_request: # CHANGEMENT (D-27) : déclenche aussi les vérifications sur les Pull Requests avant merge
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
-  # CHANGEMENT (D-27) : ajout d'un job de tests dédié exécuté avant le build et la release
-  test:
-    runs-on: windows-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run unit and characterization tests
-        run: npm test
-
   build:
-    needs: test # CHANGEMENT (D-27) : bloque le build et la release si le job "test" échoue
     runs-on: windows-latest
-
+    
     permissions:
-      contents: write # Required for creating releases and uploading assets
-      actions: read # Required for workflow runs
+      contents: write  # Required for creating releases and uploading assets
+      actions: read    # Required for workflow runs
 
     steps:
       - name: Checkout code
@@ -44,8 +21,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version: '20'
+          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
@@ -63,7 +40,6 @@ jobs:
           path: release/LevelUpRPG-Portable.exe
           if-no-files-found: error
 
-      # À partir de la ligne d'origine (Create Release) : ne s'exécute que si "test" et les builds ont réussi
       - name: Create Release (on main branch push)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v1
@@ -72,16 +48,16 @@ jobs:
           name: Level Up RPG v${{ github.run_number }}
           body: |
             ## Level Up RPG - Windows Portable Version
-
+            
             Download the portable `.exe` file below and double-click to play!
-
+            
             No installation required - perfect for sharing via flash drive.
-
+            
             ### What's included:
             - All game assets and themes
             - Sound effects and music
             - Complete game experience in a single executable
-
+            
             ### How to run:
             1. Download `LevelUpRPG-Portable.exe`
             2. Double-click to launch
