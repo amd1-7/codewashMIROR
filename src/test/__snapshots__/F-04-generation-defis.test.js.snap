@@ -1,0 +1,211 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generateMathProblem — calcul à résoudre > difficultés 1 à 7, dé truqué à 0, 0.5 et 0.99 1`] = `
+{
+  "difficulte 1 / de 0": {
+    "answer": "0",
+    "question": "0 + 0 = ?",
+    "type": "math",
+  },
+  "difficulte 1 / de 0.5": {
+    "answer": "10",
+    "question": "5 + 5 = ?",
+    "type": "math",
+  },
+  "difficulte 1 / de 0.99": {
+    "answer": "18",
+    "question": "9 + 9 = ?",
+    "type": "math",
+  },
+  "difficulte 2 / de 0": {
+    "answer": "0",
+    "question": "0 + 0 = ?",
+    "type": "math",
+  },
+  "difficulte 2 / de 0.5": {
+    "answer": "20",
+    "question": "10 + 10 = ?",
+    "type": "math",
+  },
+  "difficulte 2 / de 0.99": {
+    "answer": "40",
+    "question": "20 + 20 = ?",
+    "type": "math",
+  },
+  "difficulte 3 / de 0": {
+    "answer": "0",
+    "question": "0 + 0 = ?",
+    "type": "math",
+  },
+  "difficulte 3 / de 0.5": {
+    "answer": "4",
+    "question": "10 - 6 = ?",
+    "type": "math",
+  },
+  "difficulte 3 / de 0.99": {
+    "answer": "0",
+    "question": "20 - 20 = ?",
+    "type": "math",
+  },
+  "difficulte 4 / de 0": {
+    "answer": "0",
+    "question": "0 + 0 = ?",
+    "type": "math",
+  },
+  "difficulte 4 / de 0.5": {
+    "answer": "4",
+    "question": "10 - 6 = ?",
+    "type": "math",
+  },
+  "difficulte 4 / de 0.99": {
+    "answer": "100",
+    "question": "10 × 10 = ?",
+    "type": "math",
+  },
+  "difficulte 5 / de 0": {
+    "answer": "0",
+    "question": "0 + 0 = ?",
+    "type": "math",
+  },
+  "difficulte 5 / de 0.5": {
+    "answer": "49",
+    "question": "7 × 7 = ?",
+    "type": "math",
+  },
+  "difficulte 5 / de 0.99": {
+    "answer": "10",
+    "question": "100 ÷ 10 = ?",
+    "type": "math",
+  },
+  "difficulte 6 / de 0": {
+    "answer": "11",
+    "isPemdas": true,
+    "question": "3 + 4 × 2 = ?",
+    "type": "math",
+  },
+  "difficulte 6 / de 0.5": {
+    "answer": "6",
+    "isPemdas": true,
+    "question": "15 - 3 × 3 = ?",
+    "type": "math",
+  },
+  "difficulte 6 / de 0.99": {
+    "answer": "7",
+    "isPemdas": true,
+    "question": "4 × 2 - 1 = ?",
+    "type": "math",
+  },
+  "difficulte 7 / de 0": {
+    "answer": "32",
+    "isNightmare": true,
+    "question": "((25 - 10) × 4 + 18) ÷ 2 - 7 = ?",
+    "type": "math",
+  },
+  "difficulte 7 / de 0.5": {
+    "answer": "75",
+    "isNightmare": true,
+    "question": "150 - ((20 + 10) × 3 - 15) = ?",
+    "type": "math",
+  },
+  "difficulte 7 / de 0.99": {
+    "answer": "155",
+    "isNightmare": true,
+    "question": "250 - ((18 + 12) × 4 - 25) = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`getReadingWord — mot à lire > difficultés 1 à 7, dé truqué à 0 et 0.99 1`] = `
+{
+  "difficulte 1 / de 0": "CAT",
+  "difficulte 1 / de 0.99": "BEE",
+  "difficulte 2 / de 0": "BOOK",
+  "difficulte 2 / de 0.99": "RAIN",
+  "difficulte 3 / de 0": "APPLE",
+  "difficulte 3 / de 0.99": "SHEEP",
+  "difficulte 4 / de 0": "BANANA",
+  "difficulte 4 / de 0.99": "FOREST",
+  "difficulte 5 / de 0": "DIAMOND",
+  "difficulte 5 / de 0.99": "TEACHER",
+  "difficulte 6 / de 0": "SKELETON",
+  "difficulte 6 / de 0.99": "I LOVE MOM",
+  "difficulte 7 / de 0": "ANTIDISESTABLISHMENTARIANISM",
+  "difficulte 7 / de 0.99": "HONORIFICABILITUDINITY",
+}
+`;
+
+exports[`getWordForDifficulty — mot à écrire > difficultés 1 à 7, dé truqué à 0 et 0.99 1`] = `
+{
+  "difficulte 1 / de 0": {
+    "displayName": "Allay",
+    "image": "assets/mobs/friendly/allay.gif",
+    "word": "ALLAY",
+  },
+  "difficulte 1 / de 0.99": {
+    "displayName": "Wool",
+    "image": "assets/items/wool.png",
+    "word": "WOOL",
+  },
+  "difficulte 2 / de 0": {
+    "displayName": "Allay",
+    "image": "assets/mobs/friendly/allay.gif",
+    "word": "ALLAY",
+  },
+  "difficulte 2 / de 0.99": {
+    "displayName": "Chest",
+    "image": "assets/items/chests/chest.gif",
+    "word": "CHEST",
+  },
+  "difficulte 3 / de 0": {
+    "displayName": "Chicken",
+    "image": "assets/mobs/friendly/chicken.png",
+    "word": "CHICKEN",
+  },
+  "difficulte 3 / de 0.99": {
+    "displayName": "Barrel",
+    "image": "assets/items/chests/barrel.png",
+    "word": "BARREL",
+  },
+  "difficulte 4 / de 0": {
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "word": "ARMADILLO",
+  },
+  "difficulte 4 / de 0.99": {
+    "displayName": "Herobrine",
+    "image": "assets/mobs/boss/Herobrine.png",
+    "word": "HEROBRINE",
+  },
+  "difficulte 5 / de 0": {
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "word": "ARMADILLO",
+  },
+  "difficulte 5 / de 0.99": {
+    "displayName": "Trapped Chest",
+    "image": "assets/items/chests/trapped_chest.gif",
+    "word": "TRAPPED_CHEST",
+  },
+  "difficulte 6 / de 0": {
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "word": "ARMADILLO",
+  },
+  "difficulte 6 / de 0.99": {
+    "displayName": "Trapped Chest",
+    "image": "assets/items/chests/trapped_chest.gif",
+    "word": "TRAPPED_CHEST",
+  },
+  "difficulte 7 / de 0": {
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "word": "ARMADILLO",
+  },
+  "difficulte 7 / de 0.99": {
+    "displayName": "Trapped Chest",
+    "image": "assets/items/chests/trapped_chest.gif",
+    "word": "TRAPPED_CHEST",
+  },
+}
+`;
