@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`premier lancement (aucune sauvegarde) > thème et statistiques par défaut (figés) 2`] = `
+{
+  "achievementsUnlocked": [],
+  "battlesThisSession": 0,
+  "borderChanges": 0,
+  "loginDates": [
+    "2026-01-15",
+  ],
+  "perfectMemoryGames": 0,
+  "phantomsCaught": 0,
+  "themeChanges": 0,
+  "totalBossesDefeated": 0,
+  "totalDeaths": 0,
+  "totalMinibossesDefeated": 0,
+  "totalMobsDefeated": 0,
+  "uniqueBossesDefeated": [],
+  "uniqueMinibossesDefeated": [],
+  "uniqueMobsDefeated": [],
+}
+`;
