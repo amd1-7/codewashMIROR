@@ -8,7 +8,7 @@ Ce registre sert à **mesurer** l'état initial, **recenser** chaque élément d
 |---|---|
 | 2 | Métriques de référence |
 | 3 | Carte du code : stack, modules, état, I/O, flux critiques |
-| 4 | Registre des éléments de dette (D-01 à D-28) |
+| 4 | Registre des éléments de dette (D-01 à D-30) |
 | 5 | Matrice des risques |
 | 6 | Plan d'attaque, indicateurs de suivi, lien avec les missions |
 | 7 | Issues GitHub |
@@ -283,6 +283,38 @@ npx vitest run --coverage
 
 **Conclusion :** sans filet, toute modification d'`App.jsx` ou de la persistance se fait à l'aveugle (D-05, D-24). Les seuils de CI sont fixés en phase 0 et relevés à chaque phase (6.3).
 
+#### Mesure après D-05 (tests de caractérisation F-01 à F-04)
+
+**Commande :** `npm run test:coverage` — 5 fichiers de test, **61 tests**, tous verts (≈ 13 s).
+
+| Périmètre | Instructions | Branches | Fonctions | Lignes |
+|---|---|---|---|---|
+| **Tous les fichiers** | **60,56 %** | **56,75 %** | **51,76 %** | **64,14 %** |
+| `App.jsx` | 57,38 % | 57,01 % | 45,18 % | 59,08 % |
+| `SkillCard.jsx` | 41,04 % | 47,13 % | 24,59 % | 49,27 % |
+| `gameUtils.js` | 85,52 % | 70,11 % | 85 % | 86,71 % |
+| `ParentalVerificationModal.jsx` | 19,51 % | 10 % | 11,11 % | 17,94 % |
+| `MenuDrawer_old.jsx`, `assets.js` | 0 % | — | — | 0 % |
+
+| Fichier de test | Flux | Tests |
+|---|---|---|
+| `smoke.test.jsx` | Montage du jeu | 1 |
+| `F-01-sauvegarde-profil.test.jsx` | Sauvegarde et chargement d'un profil | 12 |
+| `F-02-migration-ancienne-cle.test.jsx` | Migration de `heroSkills_v23` | 7 |
+| `F-03-reussite-defi.test.jsx` | Réussite d'un défi (dégâts, XP, niveaux, stats) | 9 |
+| `F-04-generation-defis.test.js` | Génération des défis et des mobs | 32 |
+
+**Observations :**
+
+- La couverture passe de **0 % à 64 %** des lignes : les flux critiques sont figés avant tout refactoring.
+- La couverture est **large mais pas profonde** : beaucoup de lignes sont exécutées par le simple montage d'`App`, sans être vérifiées. Le chiffre fixe un seuil de non-régression, pas un niveau de confiance.
+- Les zones faibles (`SkillCard.jsx`, modales, vérification parentale) correspondent aux flux F-05 à F-08, prévus en phase 2.
+- `MenuDrawer_old.jsx` et `assets.js` à 0 % confirment le code mort (D-03, D-13).
+- Les tests ont révélé deux nouvelles dettes : **D-29** (mini-boss vaincu en un coup) et **D-30** (avertissements au premier lancement).
+- L'aléatoire, les minuteurs et la date ont dû être figés dans les tests (`vi.spyOn(Math, 'random')`, `vi.useFakeTimers`, `vi.setSystemTime`) : preuve concrète du besoin de coutures injectables (3.5, D-11, D-20).
+
+**Conclusion :** le filet de sécurité existe. Le seuil de couverture de la CI (D-24) sera fixé juste sous cette mesure, puis relevé à chaque phase.
+
 ### 2.8 Synthèse de la baseline
 
 | Indicateur | Valeur de départ | Outil |
@@ -299,7 +331,7 @@ npx vitest run --coverage
 | Fichiers / exports inutilisés | 2 / 16 | `knip` |
 | Dépendances non déclarées | 1 (`tailwindcss`) | `knip` |
 | Dépendances circulaires | 0 | `madge` |
-| Couverture de tests | 0 % | — |
+| Couverture de tests | 0 % (64,14 % des lignes après D-05) | `vitest` |
 
 **Hotspots :**
 
@@ -596,7 +628,7 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-02 | `src/components/skills/SkillCard.jsx` (648 lignes), fonction `SkillCard` (65–776) ; clone 167-175 ↔ 175-184 | Une fonction de 712 lignes à **CCN 101** (FTA 85,79) ; bloc dupliqué | Moyen | Moyen | L | P2 | À faire | `lizard`, `fta-cli`, `jscpd` | — |
 | D-03 | `src/components/drawers/MenuDrawer_old.jsx` (216 lignes) | Code mort : non importé, copie de `MenuDrawer.jsx` (103 lignes dupliquées, 3 clones) | Moyen | Faible | S | P1 | À faire | `madge`, `knip`, `jscpd` | — |
 | D-04 | `src/components/drawers/CosmeticsDrawer.jsx`, 152-176 ↔ 259-283 | Bloc JSX dupliqué de 25 lignes ; FTA 63,18 | Faible | Faible | S | P3 | À faire | `jscpd`, `fta-cli` | — |
-| D-05 | Projet entier | Aucun test ni framework de test ; couverture 0 % ; flux critiques non figés (3.6) | Élevé | Élevé | L | P0 | À faire | `package-lock.json`, `cloc` | — |
+| D-05 | Projet entier | Aucun test ni framework de test ; couverture 0 % ; flux critiques non figés (3.6) | Élevé | Élevé | L | P0 | Fait | `package-lock.json`, `cloc` | #1 |
 | D-06 | `src/App.jsx` : 50-52, 88-89, 173-175, 186-188, 220-221, 275-294 | Persistance dispersée (≈25 accès `localStorage`), clés en dur, migration `heroSkills_v23` copiée 4 fois | Élevé | Élevé | M | P1 | À faire | `rg` | — |
 | D-07 | `src/App.jsx`, réinitialisation, 966-981 | `localStorage` modifié hors flux React, puis `window.location.reload()` | Moyen | Moyen | S | P2 | À faire | `rg` | — |
 | D-08 | `src/App.jsx`, initialiseurs d'état, 50-52 | `JSON.parse` sans garde : donnée corrompue = plantage au démarrage | Élevé | Moyen | S | P1 | À faire | `rg` | — |
@@ -620,6 +652,8 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-26 | `src/components/modals/BugReportModal.jsx` (16 lignes) | Bouton de signalement de bug quasi vide : pas d'envoi, pas de contact configurable, pas de pièces jointes, pas de test | Faible | Faible | M | P3 | À faire | lecture du code | — |
 | D-27 | `.github/workflows/build-exe.yml`, étape « Create Release » | Une release (tag `v{numéro de run}`) est publiée à chaque push sur `main` sans aucun test préalable : un commit cassé est livré automatiquement | Moyen | Moyen | S | P1 | À faire | lecture du workflow | — |
 | D-28 | `src/components/ui/ParentalVerificationModal.jsx` (classe `text-lgfont-mono`) | Classes Tailwind collées (`text-lg` et `font-mono`) : aucune des deux ne s'applique | Faible | Faible | S | P3 | À faire | lecture du code | — |
+| D-29 | `src/App.jsx`, `handleSuccessHit` (444–804) ; niveau 10 (mini-boss) | Le mini-boss du niveau 10 est vaincu en **une seule** bonne réponse, contre 5 pour les autres mobs. Règle du jeu ou bug : à confirmer. Comportement figé dans `F-03-reussite-defi.test.jsx` | Moyen | Moyen | S | P2 | À analyser | test F-03 | — |
+| D-30 | `src/App.jsx`, `loadTheme` (172–183) et `loadStats` (185–198) | Au premier lancement, `JSON.parse(null)` lève une exception attrapée puis journalisée (`Failed to parse theme/stats`) : erreur utilisée comme flux normal, console polluée, vrais problèmes masqués | Faible | Faible | S | P3 | À faire | sortie des tests | — |
 
 ### 4.3 Pistes de traitement
 
@@ -642,6 +676,8 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-25 | Déterminer ce que protège la vérification parentale ; corriger ou accepter la limite avec justification (aucune vérification côté client n'est sûre sans serveur) | D-06 |
 | D-28 | Corriger les classes dans la même PR que D-25 | — |
 | D-26 | Traité par la mission « Bug reporting » | Mission bug reporting |
+| D-29 | Rejouer le niveau 10 dans le jeu, lire la règle du mini-boss dans `handleSuccessHit` ; corriger (et mettre à jour le test F-03) ou accepter avec justification | D-05 |
+| D-30 | Tester l'absence de sauvegarde avant `JSON.parse` ; traité avec le module de persistance | D-06 |
 
 ---
 
@@ -650,8 +686,8 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | Impact ↓ \ Probabilité → | Faible | Moyen | Élevé |
 |---|---|---|---|
 | **Élevé** | | **D-08** | **D-01, D-05, D-06** |
-| **Moyen** | D-03, D-16, D-18, D-22 | D-02, D-07, D-09, D-10, D-12, D-15, D-17, D-19, D-20, D-21, D-23, D-24, D-25, D-27 | |
-| **Faible** | D-04, D-11, D-13, D-14, D-26, D-28 | | |
+| **Moyen** | D-03, D-16, D-18, D-22 | D-02, D-07, D-09, D-10, D-12, D-15, D-17, D-19, D-20, D-21, D-23, D-24, D-25, D-27, D-29 | |
+| **Faible** | D-04, D-11, D-13, D-14, D-26, D-28, D-30 | | |
 
 | Zone | Entrées | Décision |
 |---|---|---|
@@ -699,7 +735,7 @@ Chaque entrée du registre correspond à une issue GitHub intitulée `D-xx : …
 
 | Indicateur | Baseline | Cible |
 |---|---|---|
-| Couverture de tests globale | 0 % | ≥ 70 % |
+| Couverture de tests globale (lignes) | 0 % → **64,14 %** après D-05 | ≥ 70 % |
 | Couverture du code ajouté / modifié | n/a | 100 % / ≥ 80 % |
 | Fichiers de plus de 500 lignes de code | 3 | 0 |
 | CCN maximale par fonction | 101 | ≤ 15 |
