@@ -219,14 +219,14 @@ describe('getWordForDifficulty — mot à écrire', () => {
   });
 });
 
-describe('getRandomMob et getRandomBoss — tirage d\'un monstre', () => {
+describe("getRandomMob et getRandomBoss — tirage d'un monstre", () => {
   test('dé à 0 : premier monstre de la liste', () => {
     truquerLeDe(0);
     expect(getRandomMob(null)).toMatchInlineSnapshot(`"Blaze"`);
     expect(getRandomBoss()).toMatchInlineSnapshot(`"Ender Dragon"`);
   });
 
-  test('getRandomMob n\'a jamais le monstre exclu', () => {
+  test("getRandomMob n'a jamais le monstre exclu", () => {
     truquerLeDe(0);
     const premier = getRandomMob(null);
     expect(getRandomMob(premier)).not.toBe(premier);
@@ -249,7 +249,9 @@ describe('getMobForSkill — monstre choisi pour une compétence', () => {
   });
 
   test('niveau 10 : garde le mini-boss déjà enregistré', () => {
-    expect(getMobForSkill({ id: 'math' }, { level: 10, currentMiniboss: 'Ravager' })).toBe('Ravager');
+    expect(getMobForSkill({ id: 'math' }, { level: 10, currentMiniboss: 'Ravager' })).toBe(
+      'Ravager',
+    );
   });
 
   test('compétence de combat : garde son mob enregistré', () => {
@@ -261,7 +263,7 @@ describe('getMobForSkill — monstre choisi pour une compétence', () => {
     expect(getMobForSkill({ id: 'reading' }, { level: 3 })).toBe(getRandomMob(null));
   });
 
-  test('autre compétence : garde currentMob s\'il est valide', () => {
+  test("autre compétence : garde currentMob s'il est valide", () => {
     truquerLeDe(0);
     const mobValide = getRandomMob(null);
     expect(getMobForSkill({ id: 'autre' }, { level: 3, currentMob: mobValide })).toBe(mobValide);
@@ -269,6 +271,8 @@ describe('getMobForSkill — monstre choisi pour une compétence', () => {
 
   test('autre compétence : currentMob invalide -> tirage au hasard', () => {
     truquerLeDe(0);
-    expect(getMobForSkill({ id: 'autre' }, { level: 3, currentMob: 'MobInexistant' })).toBe(getRandomMob(null));
+    expect(getMobForSkill({ id: 'autre' }, { level: 3, currentMob: 'MobInexistant' })).toBe(
+      getRandomMob(null),
+    );
   });
 });

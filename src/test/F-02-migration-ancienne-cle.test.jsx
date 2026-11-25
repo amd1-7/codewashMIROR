@@ -82,7 +82,7 @@ describe('ancienne sauvegarde seule', () => {
     expect(lireSauvegarde('heroSkills_v23_p1').skills.math.level).toBe(8);
   });
 
-  test('l\'ancienne clé n\'est pas supprimée après la migration', () => {
+  test("l'ancienne clé n'est pas supprimée après la migration", () => {
     preparerSauvegarde(ANCIENNE_CLE, ANCIENNE_SAUVEGARDE);
     lancerLeJeu();
     expect(lireSauvegarde(ANCIENNE_CLE)).toEqual(ANCIENNE_SAUVEGARDE);
@@ -96,7 +96,10 @@ describe('ancienne sauvegarde seule', () => {
 describe('ancienne et nouvelle sauvegarde', () => {
   test('la nouvelle clé du profil 1 est prioritaire', () => {
     preparerSauvegarde(ANCIENNE_CLE, ANCIENNE_SAUVEGARDE);
-    preparerSauvegarde('heroSkills_v23_p1', { skills: { math: { level: 2, xp: 0 } }, theme: 'spy' });
+    preparerSauvegarde('heroSkills_v23_p1', {
+      skills: { math: { level: 2, xp: 0 } },
+      theme: 'spy',
+    });
     lancerLeJeu();
     const sauvegarde = lireSauvegarde('heroSkills_v23_p1');
     expect(sauvegarde.skills.math.level).toBe(2);
@@ -109,7 +112,7 @@ describe('ancienne et nouvelle sauvegarde', () => {
 /* ================================================================== */
 
 describe('profil actif autre que le profil 1', () => {
-  test('profil 2 : l\'ancienne clé est ignorée', () => {
+  test("profil 2 : l'ancienne clé est ignorée", () => {
     localStorage.setItem('currentProfile_v1', '2');
     preparerSauvegarde(ANCIENNE_CLE, ANCIENNE_SAUVEGARDE);
     lancerLeJeu();
