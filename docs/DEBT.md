@@ -8,7 +8,7 @@ Ce registre sert à **mesurer** l'état initial, **recenser** chaque élément d
 |---|---|
 | 2 | Métriques de référence |
 | 3 | Carte du code : stack, modules, état, I/O, flux critiques |
-| 4 | Registre des éléments de dette (D-01 à D-30) |
+| 4 | Registre des éléments de dette (D-01 à D-31) |
 | 5 | Matrice des risques |
 | 6 | Plan d'attaque, indicateurs de suivi, lien avec les missions |
 | 7 | Issues GitHub |
@@ -269,6 +269,23 @@ npx knip
 
 **Conclusion :** 2 fichiers et 16 exports sont nettoyables à faible risque une fois les tests en place. La déclaration de `tailwindcss` conditionne une installation reproductible en CI.
 
+#### Mesure après D-15 (déclaration de `tailwindcss`)
+
+**Commande :** `npx knip` (knip 6.48.0).
+
+| Catégorie | Avant | Après | Évolution |
+|---|---|---|---|
+| Fichiers inutilisés | 2 | 2 | inchangé (D-03, D-13) |
+| Dépendances non déclarées | 1 (`tailwindcss`) | **0** | corrigé par D-15 |
+| Dépendances de dev inutilisées | 0 | **1** (`@testing-library/user-event`) | nouvelle dette D-31 |
+| Exports inutilisés | 16 | **14** | `getDifficultyMultiplier` et `getExpectedDifficulty` désormais utilisés par les tests F-04 |
+
+**Observations :**
+
+- `tailwindcss@4.1.17` est déclaré avec la version déjà installée : aucun changement de comportement, `npm run build` et les 61 tests passent.
+- `@testing-library/user-event` a été installé avec Vitest (D-05) mais aucun test ne l'utilise encore : à utiliser (F-05 à F-08) ou à retirer (D-31).
+- La baisse de 16 à 14 exports ne traduit pas un nettoyage : deux exports sont simplement devenus utilisés par les tests.
+
 ### 2.7 Couverture de tests
 
 **Outil :** `Vitest` avec `@vitest/coverage-v8`, natif Vite. Le choix est acté dans un ADR en phase 0.
@@ -329,7 +346,7 @@ npx vitest run --coverage
 | Plus mauvais score FTA | 101,03 (`App.jsx`) | `fta-cli` |
 | Duplication | 2,53 % (144 lignes, 6 clones) | `jscpd` |
 | Fichiers / exports inutilisés | 2 / 16 | `knip` |
-| Dépendances non déclarées | 1 (`tailwindcss`) | `knip` |
+| Dépendances non déclarées | 1 (`tailwindcss`) → 0 après D-15 | `knip` |
 | Dépendances circulaires | 0 | `madge` |
 | Couverture de tests | 0 % (64,14 % des lignes après D-05) | `vitest` |
 
@@ -638,7 +655,7 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-12 | `GlobalStyles.jsx:5`, `index.css:1`, `App.jsx:1320`, `SkillCard.jsx:440`, `ProfileCard.jsx:69` | Ressources tierces (Google Fonts importé 2 fois, `placehold.co`, `transparenttextures.com`) : pas de mode hors ligne, requêtes tierces | Moyen | Moyen | S | P2 | À faire | `rg` | — |
 | D-13 | `src/constants/assets.js` | Fichier orphelin, jamais importé | Faible | Faible | S | P1 | À faire | `madge`, `knip` | — |
 | D-14 | 16 exports inutilisés (détail en 2.6) | Code potentiellement mort ou fonctionnalités non branchées (`recordLoginDate`, `playMobSay`) | Faible | Faible | S | P3 | À faire | `knip` | — |
-| D-15 | `package.json` ; usages `src/index.css:1`, `tailwind.config.js:1` | `tailwindcss` utilisé mais non déclaré (dépendance transitive) | Moyen | Moyen | S | P1 | À faire | `knip` | — |
+| D-15 | `package.json` ; usages `src/index.css:1`, `tailwind.config.js:1` | `tailwindcss` utilisé mais non déclaré (dépendance transitive) | Moyen | Moyen | S | P1 | Fait | `knip` | #7 |
 | D-16 | `src/components/ui/GlobalStyles.jsx` (1 169 lignes de code) | Composant qui rend une balise `<style>` contenant tout le CSS dans une chaîne : 32 `@keyframes`, au moins 46 règles de classe, `@import` Google Fonts, couleurs en dur ; dépendance cachée de `MobWithAura.jsx` (aura définie par pseudo-élément) ; score FTA trompeur (7,14) ; gênant pour les thèmes | Moyen | Faible | M | P3 | À faire | `cloc`, `fta-cli`, `rg` | — |
 | D-17 | `constants/gameData.jsx` (FTA 70,19), `utils/gameUtils.js` (62,68), `constants/achievements.js` (62,01) | Données et logique mélangées ; extension `.jsx` pour un fichier de données | Moyen | Moyen | M | P2 | À faire | `fta-cli`, `madge` | — |
 | D-18 | Racine du dépôt, `docs/` | Documentation minimale : un seul fichier Markdown, pas de README, pas de runbook ; commentaires ≈ 11 % | Moyen | Faible | M | P1 | À faire | `cloc`, `sloc` | — |
@@ -654,6 +671,7 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-28 | `src/components/ui/ParentalVerificationModal.jsx` (classe `text-lgfont-mono`) | Classes Tailwind collées (`text-lg` et `font-mono`) : aucune des deux ne s'applique | Faible | Faible | S | P3 | À faire | lecture du code | — |
 | D-29 | `src/App.jsx`, `handleSuccessHit` (444–804) ; niveau 10 (mini-boss) | Le mini-boss du niveau 10 est vaincu en **une seule** bonne réponse, contre 5 pour les autres mobs. Règle du jeu ou bug : à confirmer. Comportement figé dans `F-03-reussite-defi.test.jsx` | Moyen | Moyen | S | P2 | À analyser | test F-03 | — |
 | D-30 | `src/App.jsx`, `loadTheme` (172–183) et `loadStats` (185–198) | Au premier lancement, `JSON.parse(null)` lève une exception attrapée puis journalisée (`Failed to parse theme/stats`) : erreur utilisée comme flux normal, console polluée, vrais problèmes masqués | Faible | Faible | S | P3 | À faire | sortie des tests | — |
+| D-31 | `package.json`, `devDependencies` | `@testing-library/user-event` installé avec Vitest mais utilisé par aucun test | Faible | Faible | S | P3 | À faire | `knip` | — |
 
 ### 4.3 Pistes de traitement
 
@@ -678,6 +696,7 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 | D-26 | Traité par la mission « Bug reporting » | Mission bug reporting |
 | D-29 | Rejouer le niveau 10 dans le jeu, lire la règle du mini-boss dans `handleSuccessHit` ; corriger (et mettre à jour le test F-03) ou accepter avec justification | D-05 |
 | D-30 | Tester l'absence de sauvegarde avant `JSON.parse` ; traité avec le module de persistance | D-06 |
+| D-31 | L'utiliser dans les tests F-05 à F-08 (saisies clavier réalistes) ou le retirer de `package.json` | — |
 
 ---
 
@@ -687,7 +706,7 @@ Un flux est critique s'il peut faire perdre des données à un élève, s'il por
 |---|---|---|---|
 | **Élevé** | | **D-08** | **D-01, D-05, D-06** |
 | **Moyen** | D-03, D-16, D-18, D-22 | D-02, D-07, D-09, D-10, D-12, D-15, D-17, D-19, D-20, D-21, D-23, D-24, D-25, D-27, D-29 | |
-| **Faible** | D-04, D-11, D-13, D-14, D-26, D-28, D-30 | | |
+| **Faible** | D-04, D-11, D-13, D-14, D-26, D-28, D-30, D-31 | | |
 
 | Zone | Entrées | Décision |
 |---|---|---|
@@ -743,8 +762,8 @@ Chaque entrée du registre correspond à une issue GitHub intitulée `D-xx : …
 | Score FTA d'`App.jsx` | 101,03 | < 60 |
 | Fichiers FTA « Needs improvement » | 6 | ≤ 2 |
 | Duplication `jscpd` (clones) | 2,53 % (6) | < 1 % (≤ 2) |
-| Fichiers / exports inutilisés (`knip`) | 2 / 16 | 0 / 0 |
-| Dépendances non déclarées | 1 | 0 |
+| Fichiers / exports inutilisés (`knip`) | 2 / 16 (2 / 14 après D-15) | 0 / 0 |
+| Dépendances non déclarées | 1 → **0** après D-15 | 0 |
 | Accès `localStorage` hors module de persistance | ≈25 | 0 |
 | `Math.random()` hors module d'aléatoire | ≈35 lignes | 0 |
 | `.catch(() => {})` (erreurs avalées) | 7 | 0 |
@@ -774,6 +793,7 @@ Chaque entrée du registre donne lieu à une issue intitulée `D-xx : …`. Le n
 | Registre | Titre | Étiquettes | Dépend de | Critères d'acceptation |
 |---|---|---|---|---|
 | D-05 | `D-05 : Aucun test — installer le framework et figer les flux critiques` | `dette-technique`, `priorité:P0`, `phase:0`, `effort:L` | — | `npm test` passe en une commande sur un clone propre ; les flux F-01 à F-04 (3.6) sont couverts par des tests de caractérisation ; le comportement actuel est figé sans rien corriger ; une couverture de référence est mesurée et consignée |
+| D-15 | `D-15 : tailwindcss utilisé mais non déclaré dans package.json` (#7) | `dette-technique`, `priorité:P1`, `phase:0`, `effort:S` | — | `npx knip` ne signale plus de dépendance non déclarée ; `npm ci` puis `npm run build` passent sur un clone propre ; `npm test` passe |
 | D-24 | `D-24 : Pas de CI de qualité — étendre le workflow avec tests, lint, format, analyse statique et couverture` | `dette-technique`, `priorité:P0`, `phase:0`, `effort:M` | D-05, D-15 | Une PR avec un test en échec, une erreur de lint ou de format, ou une couverture sous le seuil ne peut pas être fusionnée ; le rapport de couverture est visible dans la CI ; le pipeline passe sur un clone propre |
 
 ### 7.2 Périmètre des issues créées
