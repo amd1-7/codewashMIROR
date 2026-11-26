@@ -154,3 +154,12 @@ Branches : `main` protégée ; travail sur `feat/…`, `fix/…`, `refactor/D-xx
 | `docs/adr/` _(à venir)_                                                                                      | Architecture Decision Records                                       |
 | `docs/RUNBOOK.md` _(à venir)_                                                                                | Que faire en cas de panne                                           |
 | `CHANGELOG.md` _(à venir)_                                                                                   | Différences entre la version reçue et la version livrée             |
+
+## 9. Règles du jeu à connaître
+
+| Règle | Où dans le code | Testée par |
+|---|---|---|
+| Un mob normal tombe en 5 bonnes réponses (12 dégâts × multiplicateur, 60 PV × multiplicateur) | `gameUtils.js` : `calculateDamage`, `calculateMobHealth` | F-03, F-04 |
+| Le **mini-boss** (niveaux 10, 30, 50…) tombe en **1 seule** bonne réponse, mais son défi a une **difficulté +1** (max 7) | `App.jsx` : `isInstantDefeat` et `startBattle` (`challengeDiff`) | F-03 (D-29) |
+| Les compétences « ménage » et « mémoire » se gagnent aussi en 1 réponse | `App.jsx` : `isInstantDefeat` | — |
+| Rencontres : mob normal, mini-boss tous les 20 niveaux à partir du 10e, boss tous les 20 niveaux | `gameUtils.js` : `getEncounterType` | F-04 |
