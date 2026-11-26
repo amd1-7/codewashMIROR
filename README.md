@@ -21,18 +21,18 @@ Jeu éducatif React + Electron (« Level Up RPG ») reçu « vibe-codé », repr
 
 ## 1. Prérequis
 
-| Outil | Version | Vérifier |
-|---|---|---|
-| Node.js | **20 ou plus** (version utilisée par la CI : 20 ; testé aussi en 22) | `node -v` |
-| npm | fourni avec Node | `npm -v` |
-| Git | toute version récente | `git --version` |
-| Navigateur | **Chromium** (Chrome, Edge, Opera) pour la reconnaissance vocale | — |
+| Outil      | Version                                                              | Vérifier        |
+| ---------- | -------------------------------------------------------------------- | --------------- |
+| Node.js    | **20 ou plus** (version utilisée par la CI : 20 ; testé aussi en 22) | `node -v`       |
+| npm        | fourni avec Node                                                     | `npm -v`        |
+| Git        | toute version récente                                                | `git --version` |
+| Navigateur | **Chromium** (Chrome, Edge, Opera) pour la reconnaissance vocale     | —               |
 
 Installation de Node :
 
-- **macOS** : `brew install node@20` ou via [nvm](https://github.com/nvm-sh/nvm) : `nvm install 20`
+- **macOS** : `brew install node@22` ou via [nvm](https://github.com/nvm-sh/nvm) : `nvm install 22`
 - **Windows** : installeur sur [nodejs.org](https://nodejs.org/) (version LTS)
-- **Linux** : `nvm install 20`
+- **Linux** : `nvm install 22`
 
 > Le jeu a été conçu pour Windows, mais il se lance aussi sous macOS et Linux en mode web et en mode Electron. Seul l'exécutable `.exe` portable est propre à Windows.
 
@@ -81,13 +81,13 @@ npm run preview
 
 ## 4. Scripts disponibles
 
-| Commande | Rôle |
-|---|---|
-| `npm run dev` | Serveur de développement Vite |
-| `npm run build` | Build de production dans `dist/` |
-| `npm run preview` | Sert le contenu de `dist/` |
-| `npm run lint` | Analyse ESLint |
-| `npm run electron:dev` | Build puis lancement dans Electron |
+| Commande                 | Rôle                                                   |
+| ------------------------ | ------------------------------------------------------ |
+| `npm run dev`            | Serveur de développement Vite                          |
+| `npm run build`          | Build de production dans `dist/`                       |
+| `npm run preview`        | Sert le contenu de `dist/`                             |
+| `npm run lint`           | Analyse ESLint                                         |
+| `npm run electron:dev`   | Build puis lancement dans Electron                     |
 | `npm run electron:build` | Build puis exécutable Windows portable dans `release/` |
 
 | `npm test` | Lance tous les tests une fois |
@@ -113,20 +113,20 @@ npm run preview
 └── CodeWash.pdf              # Sujet du projet
 ```
 
-- **Persistance** : `localStorage` du navigateur (profils, progression). Pour repartir de zéro : bouton de réinitialisation du jeu, ou outils de développement → *Application* → *Local Storage* → effacer.
+- **Persistance** : `localStorage` du navigateur (profils, progression). Pour repartir de zéro : bouton de réinitialisation du jeu, ou outils de développement → _Application_ → _Local Storage_ → effacer.
 - **Entrées/sorties** : audio (`utils/soundManager.js`), micro via Web Speech API (`docs/MICROPHONE_FEATURE.md`), horloge et aléatoire dispersés dans `App.jsx` et `SkillCard.jsx`.
 - La carte complète du code est dans [`docs/DEBT.md` § 3](docs/DEBT.md).
 
 ## 6. Problèmes connus au lancement
 
-| Symptôme | Cause | Solution |
-|---|---|---|
-| Le micro ne fonctionne pas (mini-jeu de lecture) | Web Speech API absente de Firefox et Safari | Utiliser Chrome ou Edge et autoriser l'accès au micro |
-| Pas de son au premier écran | Les navigateurs bloquent l'audio avant une interaction | Cliquer une fois dans la page |
-| `npm run electron:build` échoue sur macOS | La cible configurée est `portable` Windows x64 | Utiliser `npm run electron:dev` sur Mac ; construire l'exe sous Windows ou via la CI |
+| Symptôme                                                | Cause                                                      | Solution                                                                                       |
+| ------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Le micro ne fonctionne pas (mini-jeu de lecture)        | Web Speech API absente de Firefox et Safari                | Utiliser Chrome ou Edge et autoriser l'accès au micro                                          |
+| Pas de son au premier écran                             | Les navigateurs bloquent l'audio avant une interaction     | Cliquer une fois dans la page                                                                  |
+| `npm run electron:build` échoue sur macOS               | La cible configurée est `portable` Windows x64             | Utiliser `npm run electron:dev` sur Mac ; construire l'exe sous Windows ou via la CI           |
 | Erreur liée à `tailwindcss` sur une installation propre | `tailwindcss` n'est pas déclaré dans `package.json` (D-15) | Correctif prévu en phase 0 ; en attendant, `npm ci` récupère la dépendance de façon transitive |
-| Le dossier `venv/` apparaît dans le dépôt | Environnement Python sans rapport avec le jeu | À ignorer ; retiré du suivi git (D-22) |
-| Le menu est lent à s'afficher | Ressources lourdes chargées au démarrage | Connu, traité par la mission Performance |
+| Le dossier `venv/` apparaît dans le dépôt               | Environnement Python sans rapport avec le jeu              | À ignorer ; retiré du suivi git (D-22)                                                         |
+| Le menu est lent à s'afficher                           | Ressources lourdes chargées au démarrage                   | Connu, traité par la mission Performance                                                       |
 
 Vous rencontrez un autre problème ? Ouvrez une issue GitHub avec votre OS, `node -v` et le message d'erreur.
 
@@ -145,12 +145,12 @@ Branches : `main` protégée ; travail sur `feat/…`, `fix/…`, `refactor/D-xx
 
 ## 8. Documentation
 
-| Document | Contenu |
-|---|---|
-| [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette technique, métriques de référence, plan d'attaque |
-| [`docs/architecture.svg`](docs/architecture.svg) | Graphe des dépendances entre modules |
-| [`docs/metrics_loc.csv`](docs/metrics_loc.csv), [`docs/metrics_complexity.csv`](docs/metrics_complexity.csv) | Mesures brutes |
-| [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) | Fonctionnement de la reconnaissance vocale |
-| `docs/adr/` *(à venir)* | Architecture Decision Records |
-| `docs/RUNBOOK.md` *(à venir)* | Que faire en cas de panne |
-| `CHANGELOG.md` *(à venir)* | Différences entre la version reçue et la version livrée |
+| Document                                                                                                     | Contenu                                                             |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| [`docs/DEBT.md`](docs/DEBT.md)                                                                               | Registre de dette technique, métriques de référence, plan d'attaque |
+| [`docs/architecture.svg`](docs/architecture.svg)                                                             | Graphe des dépendances entre modules                                |
+| [`docs/metrics_loc.csv`](docs/metrics_loc.csv), [`docs/metrics_complexity.csv`](docs/metrics_complexity.csv) | Mesures brutes                                                      |
+| [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md)                                                   | Fonctionnement de la reconnaissance vocale                          |
+| `docs/adr/` _(à venir)_                                                                                      | Architecture Decision Records                                       |
+| `docs/RUNBOOK.md` _(à venir)_                                                                                | Que faire en cas de panne                                           |
+| `CHANGELOG.md` _(à venir)_                                                                                   | Différences entre la version reçue et la version livrée             |

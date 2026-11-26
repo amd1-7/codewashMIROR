@@ -69,7 +69,11 @@ describe('premier lancement (aucune sauvegarde)', () => {
   test('profil actif, noms et statut parent par défaut', () => {
     lancerLeJeu();
     expect(localStorage.getItem('currentProfile_v1')).toBe('1');
-    expect(lireSauvegarde('heroProfileNames_v1')).toEqual({ 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' });
+    expect(lireSauvegarde('heroProfileNames_v1')).toEqual({
+      1: 'Player 1',
+      2: 'Player 2',
+      3: 'Player 3',
+    });
     expect(lireSauvegarde('heroParentStatus_v1')).toEqual({ 1: false, 2: false, 3: false });
   });
 
@@ -96,7 +100,7 @@ describe('premier lancement (aucune sauvegarde)', () => {
 /* 2. Rechargement d'une sauvegarde existante                          */
 /* ================================================================== */
 
-describe('rechargement d\'une sauvegarde', () => {
+describe("rechargement d'une sauvegarde", () => {
   test('la progression sauvegardée est conservée', () => {
     preparerSauvegarde('heroSkills_v23_p1', {
       skills: { math: { level: 7, xp: 42, difficulty: 2 } },
@@ -108,7 +112,7 @@ describe('rechargement d\'une sauvegarde', () => {
     expect(skills.math.difficulty).toBe(2);
   });
 
-  test('les champs manquants d\'une vieille sauvegarde sont complétés', () => {
+  test("les champs manquants d'une vieille sauvegarde sont complétés", () => {
     // Ancienne sauvegarde : pas de difficulté, pas de badges, pas de vie du mob
     preparerSauvegarde('heroSkills_v23_p1', { skills: { reading: { level: 3, xp: 10 } } });
     lancerLeJeu();
@@ -157,10 +161,10 @@ describe('profil actif = 2', () => {
 /* ================================================================== */
 
 describe('sauvegarde corrompue', () => {
-  test('progression corrompue : le jeu repart d\'une progression neuve', () => {
+  test("progression corrompue : le jeu repart d'une progression neuve", () => {
     // Le JSON.parse de loadSkills est protégé par un try/catch
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    localStorage.setItem('heroSkills_v23_p1', '{ ceci n\'est pas du JSON');
+    localStorage.setItem('heroSkills_v23_p1', "{ ceci n'est pas du JSON");
     lancerLeJeu();
     const { skills } = lireSauvegarde('heroSkills_v23_p1');
     expect(skills.math.level).toBe(1);

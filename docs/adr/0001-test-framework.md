@@ -10,11 +10,11 @@ Le projet n'a aucun test (couverture 0 %). Le protocole Code Wash impose des tes
 
 ## Options étudiées
 
-| Option | Avantages | Inconvénients |
-|---|---|---|
-| **Vitest** | Natif Vite : réutilise `vite.config.js` (plugin React, JSX) ; API compatible Jest ; rapide ; couverture intégrée (`@vitest/coverage-v8`) | Écosystème un peu plus jeune que Jest |
-| Jest | Très répandu, beaucoup de documentation | Configuration séparée de Vite (Babel pour le JSX, gestion des modules ESM) : double configuration à maintenir |
-| Playwright / Cypress | Tests dans un vrai navigateur | Lents ; adaptés aux tests de bout en bout, pas aux tests de caractérisation rapides |
+| Option               | Avantages                                                                                                                                | Inconvénients                                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Vitest**           | Natif Vite : réutilise `vite.config.js` (plugin React, JSX) ; API compatible Jest ; rapide ; couverture intégrée (`@vitest/coverage-v8`) | Écosystème un peu plus jeune que Jest                                                                         |
+| Jest                 | Très répandu, beaucoup de documentation                                                                                                  | Configuration séparée de Vite (Babel pour le JSX, gestion des modules ESM) : double configuration à maintenir |
+| Playwright / Cypress | Tests dans un vrai navigateur                                                                                                            | Lents ; adaptés aux tests de bout en bout, pas aux tests de caractérisation rapides                           |
 
 ## Décision
 
@@ -27,11 +27,11 @@ Le projet n'a aucun test (couverture 0 %). Le protocole Code Wash impose des tes
 
 Les API absentes de jsdom sont remplacées dans `src/test/setup.js` :
 
-| Doublure | Raison |
-|---|---|
+| Doublure                              | Raison                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------- |
 | `localStorage` vidé avant chaque test | Chaque test démarre sans sauvegarde : pas de dépendance à l'ordre des tests |
-| Faux `Audio` | jsdom ne joue pas de son ; le jeu appelle `play().catch(...)` |
-| Faux `webkitSpeechRecognition` | Absent de jsdom ; sans lui, `App` plante au montage |
+| Faux `Audio`                          | jsdom ne joue pas de son ; le jeu appelle `play().catch(...)`               |
+| Faux `webkitSpeechRecognition`        | Absent de jsdom ; sans lui, `App` plante au montage                         |
 
 ## Conséquences
 
