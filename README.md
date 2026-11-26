@@ -30,9 +30,9 @@ Jeu éducatif React + Electron (« Level Up RPG ») reçu « vibe-codé », repr
 
 Installation de Node :
 
-- **macOS** : `brew install node@20` ou via [nvm](https://github.com/nvm-sh/nvm) : `nvm install 20`
+- **macOS** : `brew install node@22` ou via [nvm](https://github.com/nvm-sh/nvm) : `nvm install 22`
 - **Windows** : installeur sur [nodejs.org](https://nodejs.org/) (version LTS)
-- **Linux** : `nvm install 20`
+- **Linux** : `nvm install 22`
 
 > Le jeu a été conçu pour Windows, mais il se lance aussi sous macOS et Linux en mode web et en mode Electron. Seul l'exécutable `.exe` portable est propre à Windows.
 

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  qualite:
+    name: Build, lint, format, tests et couverture
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Récupérer le code
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      # 2. Installer Node.js (même version que dans le README)
+      - name: Installation de Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Installer les dépendances exactement comme dans package-lock.json
+      - name: Installation des dépendances
+        run: npm ci
+
+      # 4. Analyse statique (ESLint, dont la règle complexity)
+      - name: Lint
+        run: npm run lint
+
+      # 5. Vérification du formatage (Prettier)
+      - name: Format
+        run: npm run format:check
+
+      # 6. Le jeu doit se construire
+      - name: Build
+        run: npm run build
+
+      # 7. Tests + couverture : échoue si la couverture passe sous les seuils
+      - name: Tests et couverture
+        run: npm run test:coverage
+
+      # 8. Rapport de couverture téléchargeable depuis l'onglet Actions
+      - name: Publication du rapport de couverture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-couverture
+          path: coverage/
+          retention-days: 14
