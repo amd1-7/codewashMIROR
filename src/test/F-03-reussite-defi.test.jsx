@@ -17,6 +17,7 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import App from '../App.jsx';
+import { getReadingWord } from '../utils/gameUtils';
 
 /* ------------------------------------------------------------------ */
 /* Outils                                                              */
@@ -142,13 +143,45 @@ describe('progression sur plusieurs niveaux', () => {
     expect(lireSauvegarde().stats.totalMobsDefeated).toBe(9);
   }, 30000);
 
-  test('À VÉRIFIER : le mini-boss du niveau 10 tombe en 1 seule réponse', () => {
-    // Comportement observé, figé tel quel. À analyser : bug ou règle du jeu ?
+  test('Règle (D-29) : le mini-boss du niveau 10 tombe en 1 seule réponse', () => {
+    // Règle de game design voulue, pas un bug : voir App.jsx,
+    // « Cleaning/memory/miniboss are defeated in single hit » (isInstantDefeat).
     demarrerCombat();
     bonnesReponses(46);
     expect(etatReading().level).toBe(11);
     expect(lireSauvegarde().stats.totalMinibossesDefeated).toBe(1);
   }, 30000);
+
+  test('Règle (D-29) : en contrepartie, le défi du mini-boss a une difficulté +1', () => {
+    // App.jsx (startBattle) : challengeDiff = Math.min(7, currentDiff + 1) pour un mini-boss.
+    // Avec le dé truqué à 0.5 : difficulté 1 -> « FOX », difficulté 2 -> « PLAY ».
+    const motDifficulte1 = getReadingWord(1);
+    const motDifficulte2 = getReadingWord(2);
+
+    // Niveau 9 (mob normal) : défi de difficulté 1
+    localStorage.setItem(
+      'heroSkills_v23_p1',
+      JSON.stringify({ skills: { reading: { level: 9, xp: 0, difficulty: 1 } } }),
+    );
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByText('Enchant!'));
+    laisserPasserLeTemps(1000);
+    expect(screen.queryByText(motDifficulte1)).not.toBeNull();
+    expect(screen.queryByText(motDifficulte2)).toBeNull();
+    unmount();
+
+    // Niveau 10 (mini-boss) : défi de difficulté 2
+    localStorage.clear();
+    localStorage.setItem(
+      'heroSkills_v23_p1',
+      JSON.stringify({ skills: { reading: { level: 10, xp: 0, difficulty: 1 } } }),
+    );
+    render(<App />);
+    fireEvent.click(screen.getByText('Enchant!'));
+    laisserPasserLeTemps(1000);
+    expect(screen.queryByText(motDifficulte2)).not.toBeNull();
+    expect(screen.queryByText(motDifficulte1)).toBeNull();
+  });
 
   test('trace complète de 60 bonnes réponses (figée)', () => {
     demarrerCombat();
