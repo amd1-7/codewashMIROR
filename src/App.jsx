@@ -209,6 +209,7 @@ const App = () => {
     if (!saved && profileId === 1) {
       saved = localStorage.getItem('heroSkills_v23');
     }
+    if (!saved) return 'minecraft'; // premier lancement : pas d'erreur
     try {
       return JSON.parse(saved).theme || 'minecraft';
     } catch (e) {
@@ -222,6 +223,7 @@ const App = () => {
     if (!saved && profileId === 1) {
       saved = localStorage.getItem('heroSkills_v23');
     }
+    if (!saved) return getDefaultStats(); // premier lancement : pas d'erreur
     try {
       const data = JSON.parse(saved);
       if (data.stats) {
