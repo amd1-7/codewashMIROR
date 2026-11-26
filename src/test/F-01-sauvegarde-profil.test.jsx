@@ -170,11 +170,28 @@ describe('sauvegarde corrompue', () => {
     expect(skills.math.level).toBe(1);
   });
 
-  test('BUG (D-08) : noms de profils corrompus -> le jeu plante au démarrage', () => {
-    // JSON.parse sans protection dans le useState de App.jsx (ligne 51).
-    // Comportement actuel figé : à corriger dans la PR de D-08.
-    vi.spyOn(console, 'error').mockImplementation(() => {});
+  test('D-08 corrigé : noms de profils corrompus -> le jeu démarre avec les noms par défaut', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
     localStorage.setItem('heroProfileNames_v1', 'pas du JSON');
-    expect(() => lancerLeJeu()).toThrow();
+    expect(() => lancerLeJeu()).not.toThrow();
+    expect(lireSauvegarde('heroProfileNames_v1')).toEqual({
+      1: 'Player 1',
+      2: 'Player 2',
+      3: 'Player 3',
+    });
+  });
+
+  test('D-08 corrigé : statut parent corrompu -> le jeu démarre avec le statut par défaut', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    localStorage.setItem('heroParentStatus_v1', '{ cassé');
+    expect(() => lancerLeJeu()).not.toThrow();
+    expect(lireSauvegarde('heroParentStatus_v1')).toEqual({ 1: false, 2: false, 3: false });
+  });
+
+  test('D-08 corrigé : profil actif invalide -> le jeu utilise le profil 1', () => {
+    localStorage.setItem('currentProfile_v1', 'abc');
+    lancerLeJeu();
+    expect(localStorage.getItem('currentProfile_v1')).toBe('1');
+    expect(localStorage.getItem('heroSkills_v23_pNaN')).toBeNull();
   });
 });
