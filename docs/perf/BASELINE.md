@@ -75,3 +75,20 @@ Les effets sonores courts restent en `.wav` : ils sont légers et démarrent san
 | Poids transféré au démarrage          | 3 Mo              | 1,6 Mo (−47 %)       |
 
 Les mesures sont aussi plus stables (écart de score de 1 point contre 33 avant).
+
+## Animations : mesure et décision
+
+Script reproductible : `node scripts/mesure-animations.mjs <nom>` (Brave sans fenêtre, bordure « fire » équipée, CPU ralenti x4, 5 s, médiane de 3 essais ; nécessite `npm install --no-save puppeteer-core` et `npm run preview`).
+
+| Médiane                 | Sans correction | Avec `will-change` sur bordures et auras |
+| ----------------------- | --------------- | ---------------------------------------- |
+| FPS                     | 60,2            | 59,2                                     |
+| Images lentes (> 33 ms) | 0               | 4                                        |
+| Temps Paint (5 s)       | 401 ms          | 609 ms                                   |
+| Temps Styles (5 s)      | 312 ms          | 498 ms                                   |
+
+**Décision : correction écartée.** Créer un calque par élément animé coûte plus cher que les repaints économisés.
+
+**Conclusion :** le menu tourne déjà à 60 FPS (maximum) avec un CPU ralenti x4. Les animations ne sont pas la cause de la lenteur ressentie : elle venait du chargement (3 Mo d'images au démarrage, musique de 5,9 Mo / 8,26 s au premier combat), corrigé par les optimisations 1 et 2 et par l'écran de chargement. Les animations sont conservées telles quelles, comme le demande le sujet.
+
+Mesures brutes : `animations-avant.json`, `animations-apres.json`.
