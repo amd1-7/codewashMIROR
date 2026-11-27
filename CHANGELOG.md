@@ -16,6 +16,7 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 - CI GitHub Actions sur chaque PR : lint, format, build, tests et couverture (D-24, #2).
 - Prettier et règle ESLint `complexity` (D-24).
 - README d'installation et de lancement (D-18) ; registre de dettes `docs/DEBT.md`.
+- Spécifications des 4 missions retenues dans `docs/missions/` : **Translation**, **Themes**, **Improve performance** et **New game** (avec critères de réussite et dettes liées selon §6.4 de `docs/DEBT.md`).
 
 ### Modifié
 
@@ -26,6 +27,7 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 - Musiques de fond en MP3 : 190 Mo → 19 Mo ; taille du build 252 Mo → 79 Mo (#17).
 - Images du démarrage en WebP : score Lighthouse 4G 80 → 91, FCP 3,3 s → 2,1 s (#17).
 - CI et README passés à Node 22.12 (prérequis de Vitest).
+- Workflow `.github/workflows/build-exe.yml` : ajout du job `test` avec `needs: test` et déclenchement sur `pull_request` pour bloquer la publication en cas d'échec (D-27).
 
 ### Corrigé
 
@@ -33,7 +35,8 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 - Plantage au démarrage avec une sauvegarde corrompue : lecture sécurisée du localStorage (D-08, #11).
 - Exception au premier lancement quand aucune sauvegarde n'existe (D-30, #13).
 - `tailwindcss` absent de `package.json` (D-15, #7).
-- Dettes D-22, D-27 et D-28 (fichiers et configuration du dépôt).
+- Classes Tailwind collées `text-lgfont-mono` remplacées par `text-lg font-mono` dans `src/components/ui/ParentalVerificationModal.jsx` (D-28).
+- Nettoyage de la dette D-22 (`venv` / hygiène du dépôt).
 
 ### Écarté
 
