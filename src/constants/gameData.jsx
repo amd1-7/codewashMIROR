@@ -260,7 +260,7 @@ export const THEME_CONFIG = {
   kpop: {
     name: 'K-Pop Demon Hunters',
     style: {
-      backgroundImage: `url('assets/themes/kpop.jpg')`,
+      backgroundImage: `url('assets/themes/kpop.webp')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -281,7 +281,7 @@ export const THEME_CONFIG = {
   pokemon: {
     name: 'Pokemon',
     style: {
-      backgroundImage: `url('assets/themes/pokemon.jpg')`,
+      backgroundImage: `url('assets/themes/pokemon.webp')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -302,7 +302,7 @@ export const THEME_CONFIG = {
   spy: {
     name: 'Spy',
     style: {
-      backgroundImage: `url('assets/themes/spy.png')`,
+      backgroundImage: `url('assets/themes/spy.webp')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -324,9 +324,9 @@ export const THEME_CONFIG = {
 
 export const THEMES_LIST = [
   { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.webp' },
-  { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
-  { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
-  { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
+  { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.webp' },
+  { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.webp' },
+  { id: 'spy', name: 'Spy', img: 'assets/themes/spy.webp' },
 ];
 export const BADGE_TIERS = [
   { level: 20, title: 'Wood' },
