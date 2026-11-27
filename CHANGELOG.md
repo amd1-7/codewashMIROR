@@ -1,0 +1,45 @@
+# Changelog
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue (`#n`).
+
+## [Non publié]
+
+### Ajouté
+
+- Thèmes **Fantasy** et **Sci-Fi** (#18).
+- Sons et musique propres à chaque thème, avec repli sur les sons Minecraft (#18).
+- Guide `docs/AJOUTER-UN-THEME.md` pour ajouter un thème sans coder, et ADR 0002 (#18).
+- Écran de chargement avec pourcentage au démarrage (#17).
+- Règles du jeu dans le README, dont la règle du mini-boss (D-29, #15).
+- Filet de sécurité : Vitest, tests de caractérisation F-01 à F-04, test de fumée, ADR 0001 (D-05, #1).
+- CI GitHub Actions sur chaque PR : lint, format, build, tests et couverture (D-24, #2).
+- Prettier et règle ESLint `complexity` (D-24).
+- README d'installation et de lancement (D-18) ; registre de dettes `docs/DEBT.md`.
+
+### Modifié
+
+- Toutes les images des mobs, coffres et cartes Memory passent par `getThemeImage` (#18).
+  La complexité de `SkillCard` passe de 107 à 98.
+- Nouveaux fonds WebP pour K-Pop, Pokémon et Spy (#18).
+- Menu des thèmes défilable, avec barre de défilement visible (#18).
+- Musiques de fond en MP3 : 190 Mo → 19 Mo ; taille du build 252 Mo → 79 Mo (#17).
+- Images du démarrage en WebP : score Lighthouse 4G 80 → 91, FCP 3,3 s → 2,1 s (#17).
+- CI et README passés à Node 22.12 (prérequis de Vitest).
+
+### Corrigé
+
+- Le thème Spy affichait le fond Minecraft, un logo cassé et un dos de carte manquant (#18).
+- Plantage au démarrage avec une sauvegarde corrompue : lecture sécurisée du localStorage (D-08, #11).
+- Exception au premier lancement quand aucune sauvegarde n'existe (D-30, #13).
+- `tailwindcss` absent de `package.json` (D-15, #7).
+- Dettes D-22, D-27 et D-28 (fichiers et configuration du dépôt).
+
+### Écarté
+
+- Optimisation des animations avec `will-change` : mesurée, elle dégradait les FPS (60,2 → 59,2)
+  et le temps de peinture ; annulée et documentée dans `docs/perf/BASELINE.md` (#17).
+
+## [0.0.0] — import initial
+
+- Import du code d'origine, sans modification.
