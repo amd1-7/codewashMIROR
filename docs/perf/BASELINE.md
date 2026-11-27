@@ -50,3 +50,28 @@ La musique de fond est chargée au premier clic : c'est la principale source de 
 | `piano1` au premier combat | 5,9 Mo, 8,26 s (`.wav`) | 1,0 Mo, XX s (`.mp3`) | ~−90 % |
 
 Les effets sonores courts restent en `.wav` : ils sont légers et démarrent sans délai de décodage.
+
+## Après optimisation 2 : images du démarrage en WebP
+
+7 images converties (`gif2webp` pour les animations, `cwebp` pour les images fixes ; `pillager` et `spider` en lossless pour garder le pixel art net).
+
+| Image                   | Avant        | Après                                                                         |
+| ----------------------- | ------------ | ----------------------------------------------------------------------------- |
+| `themes/minecraft`      | 385 Ko (PNG) | 11 Ko                                                                         |
+| `mobs/hostile/ghast`    | 462 Ko (GIF) | 90 Ko                                                                         |
+| `items/chests/chest`    | 164 Ko (GIF) | 48 Ko                                                                         |
+| `skills/cleaning_icon`  | 214 Ko (GIF) | 111 Ko                                                                        |
+| `mobs/hostile/pillager` | 200 Ko (PNG) | 127 Ko                                                                        |
+| `mobs/hostile/spider`   | 191 Ko (PNG) | 135 Ko                                                                        |
+| `skills/reading_icon`   | 896 Ko (GIF) | 743 Ko (réglage `-mixed`, le réglage `-lossy` donnait 1,4 Mo et a été écarté) |
+
+| Métrique                              | Baseline          | Après WebP           |
+| ------------------------------------- | ----------------- | -------------------- |
+| Score Lighthouse local (médiane de 3) | 93 (66 / 93 / 99) | 100 (99 / 100 / 100) |
+| Score Lighthouse 4G simulée           | 80                | 91                   |
+| FCP / LCP local                       | 1,6 s             | 1,5 s                |
+| FCP / LCP 4G simulée                  | 3,3 s             | 2,1 s (−36 %)        |
+| Speed Index 4G simulée                | 4,4 s             | 2,8 s (−36 %)        |
+| Poids transféré au démarrage          | 3 Mo              | 1,6 Mo (−47 %)       |
+
+Les mesures sont aussi plus stables (écart de score de 1 point contre 33 avant).
