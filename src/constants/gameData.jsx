@@ -320,6 +320,48 @@ export const THEME_CONFIG = {
       patterns: { name: 'Code Breaking', boss: 'Hacker' },
     },
   },
+  fantasy: {
+    name: 'Fantasy',
+    style: {
+      backgroundImage: `url('assets/themes/fantasy.webp')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    assets: {
+      logo: null,
+      cardBack: 'assets/themes/fantasy_memorycard.webp',
+      mobs: {},
+    },
+    skills: {
+      reading: { name: 'Spell Reading', boss: 'Ancient Dragon' },
+      math: { name: 'Potion Brewing', boss: 'Stone Golem' },
+      writing: { name: 'Rune Carving', boss: 'Dark Wizard' },
+      cleaning: { name: 'Treasure Sorting', boss: 'Mimic' },
+      memory: { name: 'Creature Taming', boss: 'Unicorn' },
+      patterns: { name: 'Enchantments', boss: 'Sphinx' },
+    },
+  },
+  scifi: {
+    name: 'Sci-Fi',
+    style: {
+      backgroundImage: `url('assets/themes/scifi.webp')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    },
+    assets: {
+      logo: null,
+      cardBack: 'assets/themes/scifi_memorycard.webp',
+      mobs: {},
+    },
+    skills: {
+      reading: { name: 'Signal Decoding', boss: 'Alien Queen' },
+      math: { name: 'Starship Engineering', boss: 'Mecha Titan' },
+      writing: { name: 'Code Writing', boss: 'Rogue AI' },
+      cleaning: { name: 'Cargo Sorting', boss: 'Space Crate' },
+      memory: { name: 'Robot Building', boss: 'Robot Pet' },
+      patterns: { name: 'Star Navigation', boss: 'Black Hole' },
+    },
+  },
 };
 
 export const THEMES_LIST = [
@@ -327,6 +369,8 @@ export const THEMES_LIST = [
   { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.webp' },
   { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.webp' },
   { id: 'spy', name: 'Spy', img: 'assets/themes/spy.webp' },
+  { id: 'fantasy', name: 'Fantasy', img: 'assets/themes/fantasy.webp' },
+  { id: 'scifi', name: 'Sci-Fi', img: 'assets/themes/scifi.webp' },
 ];
 export const BADGE_TIERS = [
   { level: 20, title: 'Wood' },
