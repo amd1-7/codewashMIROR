@@ -7,10 +7,6 @@ import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import {
   BASE_ASSETS,
   FRIENDLY_MOBS,
-  HOSTILE_MOBS,
-  CHEST_BLOCKS,
-  BOSS_MOBS,
-  MINIBOSS_MOBS,
   DIFFICULTY_IMAGES,
   DIFFICULTY_CONTENT,
   HOMOPHONES,
@@ -18,6 +14,7 @@ import {
 import { playClick, getSfxVolume } from '../../utils/soundManager';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
+import { getThemeImage } from '../../utils/themeAssets';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
@@ -219,31 +216,15 @@ const SkillCard = ({
   if (config.id === 'memory') {
     mobSrc = 'assets/skills/farm_icon.png';
   } else if (config.id === 'cleaning') {
-    mobSrc = CHEST_BLOCKS[mobName] || themeData.assets.mobs[mobName] || BASE_ASSETS.axolotls.Pink;
-  } else if (config.id === 'patterns') {
-    // Patterns skill uses hostile mobs like other combat skills
     mobSrc =
-      HOSTILE_MOBS[mobName] ||
-      BOSS_MOBS[mobName] ||
-      MINIBOSS_MOBS[mobName] ||
-      themeData.assets.mobs[mobName];
-    if (!mobSrc) {
-      // Fallback to Zombie if the provided name is invalid (should not happen with proper state management)
-      displayMobName = 'Zombie';
-      mobSrc = HOSTILE_MOBS[displayMobName] || BASE_ASSETS.axolotls.Pink;
-    }
+      getThemeImage(themeData, 'chests', mobName) ||
+      getThemeImage(themeData, 'mobs', mobName) ||
+      BASE_ASSETS.axolotls.Pink;
   } else {
-    // Combat skills (reading, writing, math) - validate mob exists
-    // Check hostile mobs, boss mobs, and miniboss mobs
-    mobSrc =
-      HOSTILE_MOBS[mobName] ||
-      BOSS_MOBS[mobName] ||
-      MINIBOSS_MOBS[mobName] ||
-      themeData.assets.mobs[mobName];
+    mobSrc = getThemeImage(themeData, 'mobs', mobName);
     if (!mobSrc) {
-      // Fallback to Zombie if the provided name is invalid (should not happen with proper state management)
       displayMobName = 'Zombie';
-      mobSrc = HOSTILE_MOBS[displayMobName] || BASE_ASSETS.axolotls.Pink;
+      mobSrc = getThemeImage(themeData, 'mobs', 'Zombie') || BASE_ASSETS.axolotls.Pink;
     }
   }
 
@@ -314,7 +295,11 @@ const SkillCard = ({
       // Create pairs from the selected mobs
       let deck = [...selectedMobs, ...selectedMobs].sort(() => Math.random() - 0.5);
       setMemoryCards(
-        deck.map((mobKey, i) => ({ id: i, color: mobKey, img: FRIENDLY_MOBS[mobKey] })),
+        deck.map((mobKey, i) => ({
+          id: i,
+          color: mobKey,
+          img: getThemeImage(themeData, 'friendly', mobKey),
+        })),
       );
       setFlippedIndices([]);
       setMatchedPairs([]);
@@ -329,7 +314,7 @@ const SkillCard = ({
       setIsProcessingMatch(false);
       setMismatchShake(false);
     }
-  }, [isBattling, config.id, memoryPairs]);
+  }, [isBattling, config.id, memoryPairs, themeData]);
 
   useEffect(() => {
     if (damageNumbers.length > prevDamageCount.current) {
