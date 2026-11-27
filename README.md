@@ -16,6 +16,8 @@ Jeu éducatif React + Electron (« Level Up RPG ») reçu « vibe-codé », repr
 6. [Problèmes connus au lancement](#6-problèmes-connus-au-lancement)
 7. [Contribuer](#7-contribuer)
 8. [Documentation](#8-documentation)
+9. [Règles du jeu à connaître](#9-règles-du-jeu-à-connaître)
+10. [Performance](#10-performance-mission-17)
 
 ---
 
@@ -157,9 +159,45 @@ Branches : `main` protégée ; travail sur `feat/…`, `fix/…`, `refactor/D-xx
 
 ## 9. Règles du jeu à connaître
 
-| Règle | Où dans le code | Testée par |
-|---|---|---|
-| Un mob normal tombe en 5 bonnes réponses (12 dégâts × multiplicateur, 60 PV × multiplicateur) | `gameUtils.js` : `calculateDamage`, `calculateMobHealth` | F-03, F-04 |
+| Règle                                                                                                                    | Où dans le code                                                  | Testée par  |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ----------- |
+| Un mob normal tombe en 5 bonnes réponses (12 dégâts × multiplicateur, 60 PV × multiplicateur)                            | `gameUtils.js` : `calculateDamage`, `calculateMobHealth`         | F-03, F-04  |
 | Le **mini-boss** (niveaux 10, 30, 50…) tombe en **1 seule** bonne réponse, mais son défi a une **difficulté +1** (max 7) | `App.jsx` : `isInstantDefeat` et `startBattle` (`challengeDiff`) | F-03 (D-29) |
-| Les compétences « ménage » et « mémoire » se gagnent aussi en 1 réponse | `App.jsx` : `isInstantDefeat` | — |
-| Rencontres : mob normal, mini-boss tous les 20 niveaux à partir du 10e, boss tous les 20 niveaux | `gameUtils.js` : `getEncounterType` | F-04 |
+| Les compétences « ménage » et « mémoire » se gagnent aussi en 1 réponse                                                  | `App.jsx` : `isInstantDefeat`                                    | —           |
+| Rencontres : mob normal, mini-boss tous les 20 niveaux à partir du 10e, boss tous les 20 niveaux                         | `gameUtils.js` : `getEncounterType`                              | F-04        |
+
+## 10. Performance (mission #17)
+
+### Ce qui a été fait
+
+| Optimisation                             | Résultat                                                                                                                                 |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Musiques de fond en MP3 (au lieu de WAV) | `sounds/bgm` : 190 Mo → 19 Mo ; 1er combat : 5,9 Mo / 8,26 s → 1 Mo                                                                      |
+| Images du démarrage en WebP              | Poids au démarrage : 3 Mo → 1,6 Mo ; score Lighthouse 4G : 80 → 91                                                                       |
+| Écran de chargement avec pourcentage     | Affiché instantanément (dans `index.html`, avant le JavaScript), puis progression réelle du préchargement des images du menu             |
+| Animations                               | Mesurées à 60 FPS avec CPU ralenti x4 : conservées telles quelles (une optimisation testée a été écartée car elle dégradait les mesures) |
+
+Détail complet des mesures avant/après : [`docs/perf/BASELINE.md`](docs/perf/BASELINE.md).
+
+### Mesurer soi-même
+
+```bash
+npm run build
+npm run preview
+```
+
+Dans un second terminal :
+
+```bash
+npx lighthouse http://localhost:4173 --only-categories=performance --view
+npm install --no-save puppeteer-core
+node scripts/mesure-animations.mjs mon-test
+```
+
+Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par exemple `export CHROME_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"`).
+
+### Ajouter un son ou une image
+
+- Musique de fond : format `.mp3` (128 kb/s), jamais `.wav`.
+- Images : format `.webp` (`cwebp` pour une image fixe, `gif2webp` pour une animation).
+- Une image affichée dès le menu doit être ajoutée à `src/components/loading/criticalAssets.js` pour être préchargée.
