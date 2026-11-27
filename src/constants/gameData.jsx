@@ -1,9 +1,9 @@
 export const BASE_ASSETS = {
   skillIcons: {
-    Reading: 'assets/skills/reading_icon.gif',
+    Reading: 'assets/skills/reading_icon.webp',
     Math: 'assets/skills/math_icon.png',
     Writing: 'assets/skills/writing_icon.png',
-    Cleaning: 'assets/skills/cleaning_icon.gif',
+    Cleaning: 'assets/skills/cleaning_icon.webp',
     Memory: 'assets/skills/farm_icon.png',
     Patterns: 'assets/skills/pattern_icon.png',
   },
@@ -97,23 +97,23 @@ export const HOSTILE_MOBS = {
   Drowned: 'assets/mobs/hostile/drowned.png',
   Enderman: 'assets/mobs/hostile/enderman.png',
   Evoker: 'assets/mobs/hostile/evoker.png',
-  Ghast: 'assets/mobs/hostile/ghast.gif',
+  Ghast: 'assets/mobs/hostile/ghast.webp',
   Guardian: 'assets/mobs/hostile/guardian.gif',
   Hoglin: 'assets/mobs/hostile/hoglin.png',
   'Magma Cube': 'assets/mobs/hostile/magmacube.png',
   Parched: 'assets/mobs/hostile/parched.png',
   Phantom: 'assets/mobs/hostile/phantom.gif',
   Piglin: 'assets/mobs/hostile/piglin.png',
-  Pillager: 'assets/mobs/hostile/pillager.png',
+  Pillager: 'assets/mobs/hostile/pillager.webp',
   Skeleton: 'assets/mobs/hostile/skeleton.png',
   Slime: 'assets/mobs/hostile/slime.png',
-  Spider: 'assets/mobs/hostile/spider.png',
+  Spider: 'assets/mobs/hostile/spider.webp',
   Witch: 'assets/mobs/hostile/witch.png',
   Zombie: 'assets/mobs/hostile/zombie.png',
 };
 
 export const CHEST_BLOCKS = {
-  Chest: 'assets/items/chests/chest.gif',
+  Chest: 'assets/items/chests/chest.webp',
   'Trapped Chest': 'assets/items/chests/trapped_chest.gif',
   Barrel: 'assets/items/chests/barrel.png',
   Bundle: 'assets/items/bundle.png',
@@ -223,7 +223,7 @@ export const THEME_CONFIG = {
   minecraft: {
     name: 'Minecraft',
     style: {
-      backgroundImage: `url('assets/themes/minecraft.png')`,
+      backgroundImage: `url('assets/themes/minecraft.webp')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -236,14 +236,14 @@ export const THEME_CONFIG = {
         Skeleton: 'assets/mobs/hostile/skeleton.png',
         'Ender Dragon': 'assets/mobs/boss/enderdragon.gif',
         Axolotl: 'assets/mobs/axolotl/axolotl_pink.gif',
-        Spider: 'assets/mobs/hostile/spider.png',
+        Spider: 'assets/mobs/hostile/spider.webp',
         Phantom: 'assets/mobs/hostile/phantom.gif',
         Enderman: 'assets/mobs/hostile/enderman.png',
         Blaze: 'assets/mobs/hostile/blaze.gif',
-        Ghast: 'assets/mobs/hostile/ghast.gif',
+        Ghast: 'assets/mobs/hostile/ghast.webp',
         Slime: 'assets/mobs/hostile/slime.png',
         Witch: 'assets/mobs/hostile/witch.png',
-        Pillager: 'assets/mobs/hostile/pillager.png',
+        Pillager: 'assets/mobs/hostile/pillager.webp',
         Wither: 'assets/mobs/boss/wither.png',
         Warden: 'assets/mobs/boss/warden.gif',
       },
@@ -302,7 +302,7 @@ export const THEME_CONFIG = {
   spy: {
     name: 'Spy',
     style: {
-      backgroundImage: `url('assets/themes/minecraft.png')`,
+      backgroundImage: `url('assets/themes/minecraft.webp')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
@@ -323,7 +323,7 @@ export const THEME_CONFIG = {
 };
 
 export const THEMES_LIST = [
-  { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.png' },
+  { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.webp' },
   { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
   { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
   { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
@@ -627,7 +627,7 @@ export const WRITING_WORD_INDEX = [
     imagePath: 'assets/mobs/hostile/enderman.png',
   },
   { word: 'evoker', displayName: 'Evoker', length: 6, imagePath: 'assets/mobs/hostile/evoker.png' },
-  { word: 'ghast', displayName: 'Ghast', length: 5, imagePath: 'assets/mobs/hostile/ghast.gif' },
+  { word: 'ghast', displayName: 'Ghast', length: 5, imagePath: 'assets/mobs/hostile/ghast.webp' },
   {
     word: 'guardian',
     displayName: 'Guardian',
@@ -658,7 +658,7 @@ export const WRITING_WORD_INDEX = [
     word: 'pillager',
     displayName: 'Pillager',
     length: 8,
-    imagePath: 'assets/mobs/hostile/pillager.png',
+    imagePath: 'assets/mobs/hostile/pillager.webp',
   },
   {
     word: 'skeleton',
@@ -667,7 +667,12 @@ export const WRITING_WORD_INDEX = [
     imagePath: 'assets/mobs/hostile/skeleton.png',
   },
   { word: 'slime', displayName: 'Slime', length: 5, imagePath: 'assets/mobs/hostile/slime.png' },
-  { word: 'spider', displayName: 'Spider', length: 6, imagePath: 'assets/mobs/hostile/spider.png' },
+  {
+    word: 'spider',
+    displayName: 'Spider',
+    length: 6,
+    imagePath: 'assets/mobs/hostile/spider.webp',
+  },
   { word: 'witch', displayName: 'Witch', length: 5, imagePath: 'assets/mobs/hostile/witch.png' },
   { word: 'zombie', displayName: 'Zombie', length: 6, imagePath: 'assets/mobs/hostile/zombie.png' },
 
@@ -727,7 +732,7 @@ export const WRITING_WORD_INDEX = [
   { word: 'milk', displayName: 'Milk', length: 4, imagePath: 'assets/items/milk.png' },
   { word: 'tnt', displayName: 'TNT', length: 3, imagePath: 'assets/items/tnt.png' },
   { word: 'barrel', displayName: 'Barrel', length: 6, imagePath: 'assets/items/chests/barrel.png' },
-  { word: 'chest', displayName: 'Chest', length: 5, imagePath: 'assets/items/chests/chest.gif' },
+  { word: 'chest', displayName: 'Chest', length: 5, imagePath: 'assets/items/chests/chest.webp' },
   {
     word: 'ender_chest',
     displayName: 'Ender Chest',

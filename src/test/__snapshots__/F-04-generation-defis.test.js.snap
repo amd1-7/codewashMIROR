@@ -154,7 +154,7 @@ exports[`getWordForDifficulty — mot à écrire > difficultés 1 à 7, dé truq
   },
   "difficulte 2 / de 0.99": {
     "displayName": "Chest",
-    "image": "assets/items/chests/chest.gif",
+    "image": "assets/items/chests/chest.webp",
     "word": "CHEST",
   },
   "difficulte 3 / de 0": {
