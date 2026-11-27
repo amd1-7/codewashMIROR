@@ -25,6 +25,23 @@ const UI_SOUNDS = {
   successful_hit: 'assets/sounds/ui/successful_hit.wav',
 };
 
+// Per-theme audio: each theme may override bgm tracks and UI sounds.
+// Missing entries fall back to the default (Minecraft) sounds.
+export const THEME_AUDIO = {
+  minecraft: {},
+};
+
+let soundTheme = 'minecraft';
+
+export const getThemeSound = (nom) => THEME_AUDIO[soundTheme]?.ui?.[nom] || UI_SOUNDS[nom] || null;
+
+export const getThemeTracks = (themeId) => THEME_AUDIO[themeId]?.bgm || BGM_TRACKS;
+
+export const setSoundTheme = (themeId) => {
+  soundTheme = THEME_AUDIO[themeId] ? themeId : 'minecraft';
+  getBGMManager().setTheme(soundTheme);
+};
+
 // Mob name to folder name mapping (handles differences between display names and folder names)
 const MOB_FOLDER_MAP = {
   // Hostile mobs
@@ -87,7 +104,21 @@ class BGMManager {
     this.volume = 0.3;
     this.isPlaying = false;
     this.currentTrackIndex = -1;
-    this.tracks = [...BGM_TRACKS];
+    this.tracks = BGM_TRACKS;
+  }
+
+  setTheme(themeId) {
+    const tracks = getThemeTracks(themeId);
+    if (tracks === this.tracks) return;
+    this.tracks = tracks;
+    this.currentTrackIndex = -1;
+    if (!this.audio) return;
+    if (this.isPlaying) {
+      this.playNextTrack();
+    } else {
+      this.audio.pause();
+      this.audio = null;
+    }
   }
 
   setVolume(vol) {
@@ -177,7 +208,7 @@ export const getSfxVolume = () => sfxVolume;
  * @param {string} soundName - Name of the UI sound (click, death, fail, levelup, etc.)
  */
 export const playUISound = (soundName) => {
-  const path = UI_SOUNDS[soundName];
+  const path = getThemeSound(soundName);
   if (!path) return;
 
   const audio = new Audio(path);
