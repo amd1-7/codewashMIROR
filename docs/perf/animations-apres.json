@@ -1,0 +1,29 @@
+{
+  "nom": "apres",
+  "date": "2026-11-27T15:01:25.121Z",
+  "conditions": "menu principal, bordure « fire », CPU x4, 5 s, médiane de 3 essais",
+  "fps": 59.2,
+  "imagesLentes": 4,
+  "paintMs": 609,
+  "stylesMs": 498,
+  "essais": [
+    {
+      "fps": 55.4,
+      "imagesLentes": 10,
+      "paintMs": 609.1499999999983,
+      "stylesMs": 498.05199999999974
+    },
+    {
+      "fps": 59.2,
+      "imagesLentes": 4,
+      "paintMs": 880.4179999999976,
+      "stylesMs": 499.9170000000002
+    },
+    {
+      "fps": 60.4,
+      "imagesLentes": 0,
+      "paintMs": 494.09799999999785,
+      "stylesMs": 353.20600000000013
+    }
+  ]
+}
