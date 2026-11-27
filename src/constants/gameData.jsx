@@ -302,12 +302,12 @@ export const THEME_CONFIG = {
   spy: {
     name: 'Spy',
     style: {
-      backgroundImage: `url('assets/themes/minecraft.webp')`,
+      backgroundImage: `url('assets/themes/spy.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     },
     assets: {
-      logo: 'assets/themes/spy_logo.png',
+      logo: null, // pas de logo : le titre suffit
       cardBack: 'assets/themes/spy_memorycard.jpg',
       mobs: {},
     },
