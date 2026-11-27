@@ -40,3 +40,13 @@ La musique de fond est chargée au premier clic : c'est la principale source de 
 ## Rapports bruts
 
 `baseline-1/2/3.report.html` (local) et `baseline-4g.report.html` (4G simulée), dans ce dossier.
+
+## Après optimisation 1 : musiques de fond en MP3 (128 kb/s)
+
+| Mesure                     | Avant                   | Après                 | Gain   |
+| -------------------------- | ----------------------- | --------------------- | ------ |
+| `public/assets/sounds/bgm` | 190 Mo                  | 19 Mo                 | −90 %  |
+| `dist/` total              | 252 Mo                  | 79 Mo                 | −69 %  |
+| `piano1` au premier combat | 5,9 Mo, 8,26 s (`.wav`) | 1,0 Mo, XX s (`.mp3`) | ~−90 % |
+
+Les effets sonores courts restent en `.wav` : ils sont légers et démarrent sans délai de décodage.
