@@ -52,3 +52,12 @@
     left: -120px;
   }
 }
+
+/* Boîte d'image commune à tous les thèmes : aucune déformation ni décalage */
+.theme-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: pixelated;
+}
