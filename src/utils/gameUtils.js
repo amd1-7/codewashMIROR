@@ -322,10 +322,21 @@ export const generateMathProblem = (difficulty) => {
 
 // Get a word from the appropriate difficulty pool
 // Uses difficulty pools with overlapping character ranges to ensure variety
-export const getWordForDifficulty = (difficulty) => {
+const WRITING_POOL_RANGES = { 1: [3, 5], 2: [5, 7], 3: [6, 8], 4: [7, 10], 5: [9, 15] };
+
+const pickThemedPool = (poolNumber, wordList) => {
+  const [min, max] = WRITING_POOL_RANGES[poolNumber] || WRITING_POOL_RANGES[1];
+  const themed = wordList.filter((w) => w.length >= min && w.length <= max);
+  return themed.length > 0 ? themed : wordList;
+};
+
+export const getWordForDifficulty = (difficulty, wordList) => {
   // Map difficulty (1-7) to pool (1-5), with difficulties 6-7 using pool 5
   const poolNumber = Math.min(difficulty, 5);
-  const pool = WRITING_DIFFICULTY_POOLS[poolNumber];
+  const pool =
+    wordList && wordList.length > 0
+      ? pickThemedPool(poolNumber, wordList)
+      : WRITING_DIFFICULTY_POOLS[poolNumber];
 
   if (!pool || pool.length === 0) {
     // Fallback to difficulty 1 pool if something goes wrong

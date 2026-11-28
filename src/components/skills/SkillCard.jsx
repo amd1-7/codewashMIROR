@@ -639,7 +639,7 @@ const SkillCard = ({
                         className="absolute inset-0 backface-hidden w-full h-full rotate-y-180 bg-slate-800 rounded border border-white/20 flex items-center justify-center"
                         style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                       >
-                        <SafeImage src={card.img} className="w-full h-full object-contain p-1" />
+                        <SafeImage src={card.img} className="theme-img p-1" />
                       </div>
                     </div>
                   );
@@ -715,10 +715,7 @@ const SkillCard = ({
                               {idx > 0 && (
                                 <span className="text-3xl text-yellow-400 font-bold">+</span>
                               )}
-                              <SafeImage
-                                src={img}
-                                className="w-24 h-24 object-contain animate-bob"
-                              />
+                              <SafeImage src={img} className="theme-img w-24 h-24 animate-bob" />
                             </React.Fragment>
                           ))}
                         </div>
