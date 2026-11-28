@@ -739,7 +739,7 @@ L'ordre suit le protocole Code Wash Inc. : filet de sécurité, gains rapides, i
 | **3. Hotspots**      | Découper gros fichiers et fonctions, séparer données, logique et présentation                                             | D-01, D-02, D-04, D-17, D-23                           | I/O isolées : extraction par petites étapes réversibles, avec les tests comme filet                                                       | CCN max ≤ 15 ; score FTA d'`App.jsx` et `SkillCard.jsx` en baisse ; clones internes supprimés                                                               |
 | **4. Finition**      | Ressources locales, nettoyage final, documentation de remise                                                              | D-12, D-14, D-16, D-19, D-25, D-26, D-28, ADR, runbook | Points peu risqués, combinés aux missions de fonctionnalités                                                                              | Registre à jour, dette résiduelle documentée                                                                                                                |
 
-**Bilan de la phase 0 :** terminée. D-05, D-15, D-18 (1re version), D-22, D-24 et D-27 sont faits ; D-28 a été traitée en avance. La CI de qualité (`.github/workflows/ci.yml`) tourne sur chaque PR : `npm ci`, lint, format, build, tests et couverture avec seuils (lignes 62 %, instructions 58 %, branches 54 %, fonctions 50 %). La branche `main` est protégée.
+**Bilan de la phase 0 :** terminée. D-05, D-15, D-18 (1re version), D-22, D-24 et D-27 sont faits ; D-28 a été traitée en avance. La CI de qualité (`.github/workflows/ci.yml`) tourne sur chaque PR : `npm ci`, lint, format, build, tests et couverture avec seuils (lignes 61 %, instructions 60 %, branches 56 %, fonctions 51 %) et analyse statique (knip, jscpd). La branche `main` est protégée.
 
 **Seuils assouplis (consignés) :**
 
@@ -747,7 +747,9 @@ L'ordre suit le protocole Code Wash Inc. : filet de sécurité, gains rapides, i
 | --------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | ESLint `complexity`               | `warn` à 15                                                          | 8 fonctions dépassent 15 (dont `SkillCard` à 107) : une erreur bloquerait toute PR avant le premier refactoring | Passage en `error` en fin de phase 3 |
 | `react-hooks/set-state-in-effect` | désactivée par commentaire dans `ProfileCard.jsx` et `SafeImage.jsx` | Comportement d'origine conservé ; correction hors périmètre de la phase 0                                       | Phase 3 (D-23)                       |
-| Couverture                        | seuils fixés sous la mesure de D-05                                  | Bloquer toute baisse sans exiger de nouveaux tests immédiatement                                                | Relevés à chaque phase               |
+| Couverture                        | lignes 61 %, instructions 60 %, branches 56 %, fonctions 51 %        | Fixés sous la mesure du 28/11 (lignes 64 %) pour bloquer toute baisse                                           | Relevés après chaque refactoring     |
+| knip `exports`                    | `warn`                                                               | 14 exports inutilisés existants                                                                                 | Phases 2 et 3 (refactorings)         |
+| knip `devDependencies`            | `warn`                                                               | D-31 (`user-event`) en cours chez le binôme                                                                     | Repasser en `error` après D-31       |
 
 **Principes communs :**
 

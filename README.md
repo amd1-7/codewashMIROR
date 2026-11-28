@@ -201,3 +201,4 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 - Musique de fond : format `.mp3` (128 kb/s), jamais `.wav`.
 - Images : format `.webp` (`cwebp` pour une image fixe, `gif2webp` pour une animation).
 - Une image affichée dès le menu doit être ajoutée à `src/components/loading/criticalAssets.js` pour être préchargée.
+- [Ajouter un thème](docs/AJOUTER-UN-THEME.md)
