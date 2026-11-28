@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
   Flame,
@@ -16,6 +16,7 @@ import {
 import SafeImage from '../ui/SafeImage';
 import { THEMES_LIST } from '../../constants/gameData';
 import { ACHIEVEMENTS } from '../../constants/achievements';
+import { setSoundTheme } from '../../utils/soundManager';
 
 const BORDER_EFFECTS = [
   { id: 'solid', name: 'Default', badge: null, description: 'Eternal golden radiance', icon: Star },
@@ -136,6 +137,10 @@ const CosmeticsDrawer = ({
 }) => {
   const [showColorPicker, setShowColorPicker] = useState(false);
 
+  useEffect(() => {
+    setSoundTheme(activeTheme);
+  }, [activeTheme]);
+
   const isBorderUnlocked = (badge) => {
     // Default (locked on yellow) is always unlocked
     if (badge === null) return true;
@@ -152,7 +157,7 @@ const CosmeticsDrawer = ({
       className={`fixed h-full w-[85%] md:w-[60%] bg-[#0f172a]/95 backdrop-blur-xl z-50 border-r-4 border-slate-700 shadow-2xl transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
       style={{ top: 0, left: 0 }}
     >
-      <div className="p-6 h-full flex flex-col justify-start gap-6 overflow-y-auto scrollbar-hide text-slate-200 font-sans">
+      <div className="p-6 h-full flex flex-col justify-start gap-6 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#facc15_transparent] text-slate-200 font-sans">
         <div className="flex justify-between items-center border-b-2 border-slate-700 pb-4 shrink-0">
           <h2
             className="text-4xl text-yellow-400 font-bold uppercase tracking-widest drop-shadow-md"
@@ -167,7 +172,10 @@ const CosmeticsDrawer = ({
           <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
             <Sparkles size={20} /> Theme Select
           </h3>
-          <div className="grid grid-cols-2 gap-4">
+          <div
+            data-testid="theme-list"
+            className="grid grid-cols-2 gap-4 max-h-[260px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#facc15_transparent]"
+          >
             {THEMES_LIST.map((theme) => (
               <button
                 key={theme.id}
