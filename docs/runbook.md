@@ -18,7 +18,6 @@ Depuis la racine du dépôt :
 
 npm ci
 
-
 (En cas d'ajout ou mise à jour volontaire de dépendance uniquement, utiliser npm install.)
 
 2. Lancement de l'application
@@ -27,23 +26,19 @@ Mode web (développement avec Vite) :
 
 npm run dev
 
-
 Ouvrir l'URL locale affichée dans le terminal (par défaut http://localhost:5173).
 
 Mode desktop Electron (développement) :
 
 npm run electron:dev
 
-
 Build de production (web) :
 
 npm run build
 
-
 Génération de l'exécutable portable Windows :
 
 npm run electron:build
-
 
 L'artefact est généré dans le dossier release/ (ex. release/LevelUpRPG-Portable.exe).
 
@@ -55,7 +50,6 @@ npm test
 npm run test:coverage
 npm run lint
 npm run format:check
-
 
 Règles de qualité à respecter
 

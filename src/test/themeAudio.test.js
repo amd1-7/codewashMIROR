@@ -18,7 +18,7 @@ describe('sons par thème (#18)', () => {
     expect(getThemeTracks('minecraft')).toHaveLength(6);
   });
 
-  it("un thème avec ses sons les utilise, et retombe sur Minecraft pour le reste", () => {
+  it('un thème avec ses sons les utilise, et retombe sur Minecraft pour le reste', () => {
     THEME_AUDIO.essai = { bgm: ['assets/themes/essai/bgm.mp3'], ui: { click: 'essai-click.wav' } };
     setSoundTheme('essai');
     expect(getThemeSound('click')).toBe('essai-click.wav');
