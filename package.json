@@ -15,7 +15,8 @@
     "electron:dev": "npm run build && electron .",
     "electron:build": "npm run build && electron-builder",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "analyse": "knip && jscpd src"
   },
   "dependencies": {
     "lucide-react": "^0.555.0",
@@ -39,7 +40,9 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "jscpd": "^4.3.0",
     "jsdom": "^29.1.1",
+    "knip": "^5.88.1",
     "postcss": "^8.5.6",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.1.17",

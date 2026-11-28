@@ -13,6 +13,12 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/**/*.{js,jsx,ts,tsx}'],
       exclude: ['src/**/*.test.{js,jsx,ts,tsx}', 'src/main.jsx', 'src/test/**'],
+      thresholds: {
+        lines: 61,
+        statements: 60,
+        branches: 56,
+        functions: 51,
+      },
     },
   },
 });

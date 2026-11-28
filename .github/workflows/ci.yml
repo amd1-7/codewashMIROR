@@ -35,6 +35,10 @@ jobs:
       - name: Format
         run: npm run format:check
 
+      # 5b. Analyse statique : code mort (knip) et duplication (jscpd)
+      - name: Analyse statique (code mort et duplication)
+        run: npm run analyse
+
       # 6. Le jeu doit se construire
       - name: Build
         run: npm run build

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["scripts/*.mjs"],
+  "ignoreDependencies": ["puppeteer-core"],
+  "rules": {
+    "exports": "warn",
+    "devDependencies": "warn"
+  }
+}
