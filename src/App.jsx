@@ -7,6 +7,7 @@ import SafeImage from './components/ui/SafeImage';
 import PixelHeart from './components/ui/PixelHeart';
 import ResetModal from './components/modals/ResetModal';
 import BugReportModal from './components/modals/BugReportModal';
+import LanguageMenu from './components/ui/LanguageMenu';
 import SettingsDrawer from './components/drawers/SettingsDrawer';
 import CosmeticsDrawer from './components/drawers/CosmeticsDrawer';
 import MenuDrawer from './components/drawers/MenuDrawer';
@@ -75,6 +76,7 @@ import {
 } from './utils/achievementUtils';
 import { random, todayISO } from './utils/rng';
 import { computeHit, xpForHit, recordDefeat, applyDeathPenalty } from './utils/combat';
+import { useTranslation } from './i18n/context';
 
 // Parent verification privilege constants
 const PARENT_PRIVILEGE_LEVEL = 200;
@@ -89,6 +91,7 @@ const MIC_OFF_TEXT = 'Mic Off';
 const BOSS_HEALING_ANIMATION_DURATION = 600;
 
 const App = () => {
+  const { t } = useTranslation();
   const [currentProfile, setCurrentProfile] = useState(() =>
     readProfileId(SAVE_KEYS.currentProfile),
   );
@@ -1044,18 +1047,21 @@ const App = () => {
     };
 
     recognitionRef.current.onresult = (e) => {
-      const t = e.results[e.results.length - 1][0].transcript
+      const heard = e.results[e.results.length - 1][0].transcript
         .toUpperCase()
         .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '');
-      console.log('[Speech Recognition] Recognized text:', t);
-      setSpokenText(t);
+      console.log('[Speech Recognition] Recognized text:', heard);
+      setSpokenText(heard);
       // Use the ref to get the CURRENT challenge data
       const currentChallenge = challengeDataRef.current;
       if (currentChallenge && currentChallenge.type === 'reading') {
-        if (t === currentChallenge.answer || HOMOPHONES[currentChallenge.answer]?.includes(t)) {
+        if (
+          heard === currentChallenge.answer ||
+          HOMOPHONES[currentChallenge.answer]?.includes(heard)
+        ) {
           console.log('[Speech Recognition] Correct answer!');
           handleSuccessHit(targetId || battlingSkillId);
-        } else if (t && t.length >= MIN_SPOKEN_TEXT_LENGTH) {
+        } else if (heard && heard.length >= MIN_SPOKEN_TEXT_LENGTH) {
           // Wrong answer - trigger error feedback
           console.log('[Speech Recognition] Wrong answer');
           handleSuccessHit(targetId || battlingSkillId, 'WRONG');
@@ -1337,6 +1343,9 @@ const App = () => {
       )}
       <MenuDrawer isOpen={isMenuOpen} skills={skills} stats={stats} />
 
+      {/* Language selection (mission #20) */}
+      <LanguageMenu onOpen={playClick} />
+
       {/* Bottom Right Bug Report Button */}
       <button
         onClick={() => {
@@ -1374,7 +1383,7 @@ const App = () => {
             <SafeImage
               src={currentThemeData.assets.logo}
               fallbackSrc="https://placehold.co/800x300/333/FFD700?text=LOGO+PLACEHOLDER&font=monsterrat"
-              alt="Game Logo"
+              alt={t('app.gameLogo')}
               className="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
             />
           </div>
@@ -1383,7 +1392,7 @@ const App = () => {
           className="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
           style={{ textShadow: '6px 6px 0 #000' }}
         >
-          Level Up!
+          {t('app.levelUp')}
         </h1>
 
         {/* Left Chevron - Parenthesis style with gradient fade */}
@@ -1538,15 +1547,21 @@ const App = () => {
               </div>
               <div className="text-left">
                 <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1">
-                  LEVEL {lootBox.level} REACHED!
+                  {t('app.level')} {lootBox.level} {t('app.reached')}
                 </h2>
                 <p className="text-stone-300 text-sm">{lootBox.skillName}</p>
               </div>
             </div>
             <div className="text-right pl-8 border-l-2 border-stone-600 flex items-center gap-4">
-              <SafeImage src={lootBox.img} alt="Badge" className="w-12 h-12 object-contain" />
+              <SafeImage
+                src={lootBox.img}
+                alt={t('app.badge')}
+                className="w-12 h-12 object-contain"
+              />
               <div>
-                <p className="text-stone-400 text-xs uppercase tracking-wider">Unlocked</p>
+                <p className="text-stone-400 text-xs uppercase tracking-wider">
+                  {t('app.unlocked')}
+                </p>
                 <p className="text-2xl text-green-400 font-bold">{lootBox.item}</p>
               </div>
             </div>
@@ -1570,10 +1585,10 @@ const App = () => {
               className="text-8xl font-bold text-red-500 drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]"
               style={{ textShadow: '4px 4px 0 #000, -2px -2px 0 #000' }}
             >
-              YOU DIED
+              {t('app.youDied')}
             </h1>
-            <p className="text-2xl text-red-300 mt-4">Level -1</p>
-            <p className="text-lg text-stone-400 mt-2">Take a moment to rest...</p>
+            <p className="text-2xl text-red-300 mt-4">{t('app.level1')}</p>
+            <p className="text-lg text-stone-400 mt-2">{t('app.takeAMomentTo')}</p>
           </div>
         </div>
       )}
@@ -1586,9 +1601,9 @@ const App = () => {
               className="text-6xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(0,255,0,0.8)]"
               style={{ textShadow: '4px 4px 0 #000' }}
             >
-              LEVEL RESTORED!
+              {t('app.levelRestored')}
             </h1>
-            <p className="text-2xl text-yellow-400 mt-4">Welcome back, hero!</p>
+            <p className="text-2xl text-yellow-400 mt-4">{t('app.welcomeBackHero')}</p>
           </div>
         </div>
       )}

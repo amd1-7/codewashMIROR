@@ -11,6 +11,9 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 
 ### Ajouté
 
+- Traduction (#20) : bouton 🌐 et liste des langues, anglais et français, aucun texte en dur ;
+  ajouter une langue = un fichier (ADR 0005). Remplace la version de la PR #39 qui n'était pas branchée.
+
 - Rapport de bug complet (#19) : description, captures, fichiers, sauvegardes et journal d'erreurs ;
   contact configurable (`.env`) ; envoi au serveur avec accusé de réception ou par e-mail + fichier ;
   serveur de réception `scripts/bug-report-server.mjs` ; ADR 0004.

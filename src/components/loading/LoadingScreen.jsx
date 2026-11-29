@@ -1,14 +1,16 @@
+import { useTranslation } from '../../i18n/context';
 /**
  * Écran de chargement avec pourcentage (mission Performance #17).
  */
 export default function LoadingScreen({ percent }) {
+  const { t } = useTranslation();
   return (
     <div
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      aria-label="Loading"
+      aria-label={t('loading.loading')}
       style={{
         position: 'fixed',
         inset: 0,
@@ -22,7 +24,9 @@ export default function LoadingScreen({ percent }) {
         fontFamily: 'monospace',
       }}
     >
-      <p style={{ fontSize: '24px', margin: 0 }}>Loading… {percent} %</p>
+      <p style={{ fontSize: '24px', margin: 0 }}>
+        {t('loading.loading2')} {percent} %
+      </p>
       <div style={{ width: '280px', height: '16px', border: '2px solid #ffd700' }}>
         <div
           data-testid="loading-bar"

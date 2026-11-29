@@ -11,6 +11,7 @@ import {
   roundDamage,
 } from '../../../utils/patternGame';
 import { random as rngRandom } from '../../../utils/rng';
+import { useTranslation } from '../../../i18n/context';
 
 const playSound = (path, onError) => {
   const audio = new Audio(path);
@@ -31,6 +32,7 @@ const axolotlPosition = (index, total) => {
 };
 
 const PatternGame = ({ difficulty, onHit, random = rngRandom }) => {
+  const { t } = useTranslation();
   const { colors, resetSequence } = useMemo(() => getPatternConfig(difficulty), [difficulty]);
   const [sequence, setSequence] = useState([]);
   const [playerIndex, setPlayerIndex] = useState(0);
@@ -99,9 +101,13 @@ const PatternGame = ({ difficulty, onHit, random = rngRandom }) => {
   return (
     <div className="w-full flex flex-col items-center gap-1">
       <div className="text-white text-lg font-bold py-1">
-        Round: {completedRounds}{' '}
-        {isShowingSequence && <span className="text-yellow-400 animate-pulse">Watch!</span>}
-        {!isShowingSequence && gameActive && <span className="text-green-400">Your turn!</span>}
+        {t('patterns.round')} {completedRounds}{' '}
+        {isShowingSequence && (
+          <span className="text-yellow-400 animate-pulse">{t('patterns.watch')}</span>
+        )}
+        {!isShowingSequence && gameActive && (
+          <span className="text-green-400">{t('patterns.yourTurn')}</span>
+        )}
       </div>
       <div className="relative w-[240px] h-[240px]">
         {colors.map((color, index) => (
@@ -126,13 +132,13 @@ const PatternGame = ({ difficulty, onHit, random = rngRandom }) => {
       {!gameActive && completedRounds > 0 && (
         <div className="flex flex-col items-center gap-3">
           <div className="text-red-400 text-lg font-bold animate-pulse">
-            Game Over! Rounds: {completedRounds}
+            {t('patterns.gameOverRounds')} {completedRounds}
           </div>
           <button
             onClick={startGame}
             className="bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-3 px-6 rounded shadow-[0_4px_0_#1e40af] active:shadow-none active:translate-y-[4px] transition-all"
           >
-            Retry
+            {t('patterns.retry')}
           </button>
         </div>
       )}

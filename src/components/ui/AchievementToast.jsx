@@ -1,12 +1,14 @@
 import React from 'react';
 import { Trophy } from 'lucide-react';
 import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achievements';
+import { useTranslation } from '../../i18n/context';
 
 /**
  * AchievementToast Component
  * Displays a celebratory toast when an achievement is unlocked
  */
 const AchievementToast = ({ achievementId, tierIndex = null }) => {
+  const { t } = useTranslation();
   const achievement = ACHIEVEMENTS[achievementId];
 
   if (!achievement) return null;
@@ -51,10 +53,22 @@ const AchievementToast = ({ achievementId, tierIndex = null }) => {
           {/* Text */}
           <div className="text-left">
             <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1 uppercase tracking-wide">
-              ACHIEVEMENT UNLOCKED!
+              {t('toast.achievementUnlocked')}
             </h2>
-            <p className="text-white text-lg font-bold">{displayName}</p>
-            {tierName && <p className="text-stone-400 text-sm mt-1">{tierName} Tier</p>}
+            <p className="text-white text-lg font-bold">
+              {t(
+                tierName
+                  ? `achievements.${achievementId}.tier${tierIndex}`
+                  : `achievements.${achievementId}.name`,
+                {},
+                displayName,
+              )}
+            </p>
+            {tierName && (
+              <p className="text-stone-400 text-sm mt-1">
+                {t(`tiers.${tierIndex}`, {}, tierName)} {t('toast.tier')}
+              </p>
+            )}
           </div>
         </div>
 

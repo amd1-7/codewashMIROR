@@ -211,7 +211,7 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 | Thèmes (6, dont Fantasy et Sci-Fi) | Bouton **Themes & Cosmetics** (tiroir de gauche) → **Theme Select**, liste défilable       | `docs/AJOUTER-UN-THEME.md` |
 | Images et sons par thème           | Automatique au changement de thème (fond, dos des cartes, mots du jeu Writing, musique)    | ADR 0002                   |
 | Noms neutres des compétences       | Sur chaque carte : Spell Book, Circuits, Workshop, Inventory…                              | D-19                       |
-| Traduction                         | Menu **Settings** (mission #20, en cours de reprise)                                       | —                          |
+| Traduction (anglais, français)     | Bouton 🌐 en bas à droite (à côté du 🐞) → liste des langues ; le choix est gardé          | section 12 ter, ADR 0005   |
 | Signalement de bug                 | Bouton 🐞 en bas à droite : description, captures, fichiers, sauvegardes et erreurs joints | section 12 bis, ADR 0004   |
 
 ## 12 bis. Signaler un bug (mission #19)
@@ -230,6 +230,14 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 
 - **Recevoir les rapports** : `node scripts/bug-report-server.mjs` (port 8787). Chaque rapport est
   rangé dans `bug-reports/<id>.json` ; le joueur voit le numéro de réception.
+
+## 12 ter. Traduction (mission #20)
+
+- **Joueur** : bouton 🌐 en bas à droite → choisir la langue. Tout le jeu change, et le choix est
+  gardé au prochain lancement.
+- **Ajouter une langue** : copier `src/i18n/fr.js` (par ex. en `es.js`), traduire les valeurs, puis
+  l'ajouter à `DICTIONARIES` dans `src/i18n/translate.js`. La langue apparaît seule dans la liste.
+  `npm test` vérifie qu'aucune clé ne manque.
 
 ## 12. Architecture
 

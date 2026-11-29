@@ -21,14 +21,14 @@ describe('fenêtre de rapport de bug (#19)', () => {
 
   it('affiche le contact configuré', () => {
     ouvrir();
-    expect(screen.getByText('Contact : equipe@ex.fr')).toBeInTheDocument();
+    expect(screen.getByText('Contact: equipe@ex.fr')).toBeInTheDocument();
   });
 
   it('description trop courte : message d’erreur, rien n’est envoyé', async () => {
     const { transport } = ouvrir();
     await userEvent.type(screen.getByTestId('bug-description'), 'court');
     await userEvent.click(screen.getByText('Send report'));
-    expect(screen.getByTestId('bug-status').textContent).toContain('au moins');
+    expect(screen.getByTestId('bug-status').textContent).toContain('at least');
     expect(transport.download).not.toHaveBeenCalled();
   });
 
@@ -58,7 +58,7 @@ describe('fenêtre de rapport de bug (#19)', () => {
     expect(envoye.reporterEmail).toBe('joueur@mail.fr');
     expect(envoye.context.theme).toBe('spy');
     expect(transport.openUrl.mock.calls[0][0]).toMatch(/^mailto:equipe@ex\.fr/);
-    expect(screen.getByTestId('bug-status').textContent).toContain('téléchargé');
+    expect(screen.getByTestId('bug-status').textContent).toContain('downloaded');
   });
 
   it('le joueur peut exclure sauvegardes et erreurs', async () => {
@@ -80,9 +80,7 @@ describe('fenêtre de rapport de bug (#19)', () => {
     const gros = new File(['x'], 'enorme.png', { type: 'image/png' });
     Object.defineProperty(gros, 'size', { value: 2 * 1024 * 1024 });
     fireEvent.change(screen.getByTestId('bug-screenshots'), { target: { files: [gros] } });
-    await waitFor(() =>
-      expect(screen.getByTestId('bug-status').textContent).toContain('trop gros'),
-    );
+    await waitFor(() => expect(screen.getByTestId('bug-status').textContent).toContain('too big'));
   });
 
   it('serveur configuré : affiche le numéro d’accusé de réception', async () => {
@@ -106,7 +104,7 @@ describe('fenêtre de rapport de bug (#19)', () => {
     );
     await userEvent.type(screen.getByTestId('bug-description'), 'Un bug assez long');
     await userEvent.click(screen.getByText('Send report'));
-    await waitFor(() => expect(screen.getByTestId('bug-status').textContent).toContain('n° R42'));
+    await waitFor(() => expect(screen.getByTestId('bug-status').textContent).toContain('no. R42'));
   });
 
   it('échec du serveur : message d’erreur affiché', async () => {

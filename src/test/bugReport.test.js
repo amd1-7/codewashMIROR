@@ -21,10 +21,11 @@ const rapport = (extra = {}) => {
 
 describe('rapport de bug (#19)', () => {
   it('validation : description trop courte et e-mail invalide', () => {
-    expect(validateReport({ description: 'court' })[0]).toContain(`${MIN_DESCRIPTION_LENGTH}`);
+    expect(validateReport({ description: 'court' })).toEqual(['description']);
+    expect(MIN_DESCRIPTION_LENGTH).toBe(10);
     expect(
       validateReport({ description: 'assez long pour passer', reporterEmail: 'pas-un-mail' }),
-    ).toHaveLength(1);
+    ).toEqual(['email']);
     expect(
       validateReport({ description: 'assez long pour passer', reporterEmail: 'a@b.fr' }),
     ).toEqual([]);
@@ -118,7 +119,9 @@ describe('envoi du rapport (#19)', () => {
     t.fetchImpl.mockResolvedValueOnce({ ok: false, status: 500 });
     await expect(sendBugReport(rapport(), { config, ...t })).rejects.toThrow('HTTP 500');
     t.fetchImpl.mockResolvedValueOnce({ ok: true, json: async () => ({}) });
-    await expect(sendBugReport(rapport(), { config, ...t })).rejects.toThrow('confirmé');
+    await expect(sendBugReport(rapport(), { config, ...t })).rejects.toMatchObject({
+      code: 'noReceipt',
+    });
   });
 });
 
