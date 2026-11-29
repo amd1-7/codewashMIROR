@@ -17,6 +17,7 @@ import SafeImage from '../ui/SafeImage';
 import { THEMES_LIST } from '../../constants/gameData';
 import { ACHIEVEMENTS } from '../../constants/achievements';
 import { setSoundTheme } from '../../utils/soundManager';
+import { useTranslation } from '../../i18n/context';
 
 const BORDER_EFFECTS = [
   { id: 'solid', name: 'Default', badge: null, description: 'Eternal golden radiance', icon: Star },
@@ -135,6 +136,7 @@ const CosmeticsDrawer = ({
   unlockedBorders,
   unlockedAchievements = [], // New prop for unlocked achievements
 }) => {
+  const { t } = useTranslation();
   const [showColorPicker, setShowColorPicker] = useState(false);
 
   useEffect(() => {
@@ -163,14 +165,14 @@ const CosmeticsDrawer = ({
             className="text-4xl text-yellow-400 font-bold uppercase tracking-widest drop-shadow-md"
             style={{ fontFamily: '"VT323", monospace' }}
           >
-            Themes & Cosmetics
+            {t('cosmetics.themesCosmetics')}
           </h2>
         </div>
 
         {/* Theme Selection */}
         <div>
           <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
-            <Sparkles size={20} /> Theme Select
+            <Sparkles size={20} /> {t('cosmetics.themeSelect')}
           </h3>
           <div
             data-testid="theme-list"
@@ -189,7 +191,7 @@ const CosmeticsDrawer = ({
               >
                 <SafeImage
                   src={theme.img}
-                  alt={theme.name}
+                  alt={t(`themes.${theme.id}.name`, {}, theme.name)}
                   className={`w-full h-full object-cover ${activeTheme === theme.id ? 'grayscale-0' : 'grayscale'}`}
                 />
                 <div
@@ -202,7 +204,7 @@ const CosmeticsDrawer = ({
                       activeTheme === theme.id ? 'text-yellow-400' : 'text-white'
                     }`}
                   >
-                    {theme.name}
+                    {t(`themes.${theme.id}.name`, {}, theme.name)}
                   </span>
                 </div>
               </button>
@@ -213,7 +215,7 @@ const CosmeticsDrawer = ({
         {/* Border Effect Selection - Optimized Grid Layout */}
         <div>
           <h3 className="text-xl text-blue-300 mb-4 font-bold flex items-center gap-3 uppercase tracking-wider">
-            <Sparkles size={20} /> Border Effects
+            <Sparkles size={20} /> {t('cosmetics.borderEffects')}
           </h3>
           <div className="grid grid-cols-3 gap-3">
             {/* All border effects (badge-unlocked and achievement-unlocked) */}
@@ -278,17 +280,17 @@ const CosmeticsDrawer = ({
                         <div
                           className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}
                         >
-                          {effect.name}
+                          {t(`effects.${effect.id}.name`, {}, effect.name)}
                         </div>
                         <div
                           className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}
                         >
-                          {effect.description}
+                          {t(`effects.${effect.id}.description`, {}, effect.description)}
                         </div>
                       </div>
                       {isSelected && (
                         <div className="absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded">
-                          ACTIVE
+                          {t('cosmetics.active')}
                         </div>
                       )}
 
@@ -304,7 +306,9 @@ const CosmeticsDrawer = ({
                               onClick={(e) => e.stopPropagation()}
                             />
                             <div className="flex-1">
-                              <div className="text-[9px] text-slate-400 mb-0.5">Color</div>
+                              <div className="text-[9px] text-slate-400 mb-0.5">
+                                {t('cosmetics.color')}
+                              </div>
                               <div className="text-[11px] font-mono text-white">
                                 {borderColor.toUpperCase()}
                               </div>
@@ -325,15 +329,17 @@ const CosmeticsDrawer = ({
                         </div>
                         <div className="flex-1">
                           <h4 className="text-sm font-bold text-slate-300">
-                            {effect.badge} Badge Required
+                            {t(`badges.${effect.badge}`, {}, effect.badge)}{' '}
+                            {t('cosmetics.badgeRequired')}
                           </h4>
                           <p className="text-xs text-slate-400 mt-0.5">
-                            Earn the {effect.badge} badge to unlock this effect
+                            {t('cosmetics.earnThe')} {t(`badges.${effect.badge}`, {}, effect.badge)}{' '}
+                            {t('cosmetics.badgeToUnlockThis')}
                           </p>
                         </div>
                       </div>
                       <div className="text-xs px-2 py-1 rounded bg-red-900/30 text-red-400">
-                        ✗ Locked
+                        {t('cosmetics.locked')}
                       </div>
                     </div>
                   )}
@@ -388,17 +394,17 @@ const CosmeticsDrawer = ({
                         <div
                           className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}
                         >
-                          {effect.name}
+                          {t(`effects.${effect.id}.name`, {}, effect.name)}
                         </div>
                         <div
                           className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}
                         >
-                          {effect.description}
+                          {t(`effects.${effect.id}.description`, {}, effect.description)}
                         </div>
                       </div>
                       {isSelected && (
                         <div className="absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded">
-                          ACTIVE
+                          {t('cosmetics.active')}
                         </div>
                       )}
                     </div>
@@ -422,10 +428,14 @@ const CosmeticsDrawer = ({
                             <h4
                               className={`text-sm font-bold ${unlocked ? 'text-yellow-400' : 'text-slate-300'}`}
                             >
-                              {achievement.name}
+                              {t(`achievements.${achievement.id}.name`, {}, achievement.name)}
                             </h4>
                             <p className="text-xs text-slate-400 mt-0.5">
-                              {achievement.description}
+                              {t(
+                                `achievements.${achievement.id}.description`,
+                                {},
+                                achievement.description,
+                              )}
                             </p>
                           </div>
                         </>

@@ -18,13 +18,14 @@ export const collectSaveFiles = (storage = localStorage) => {
   return saves;
 };
 
+// Renvoie la liste des problèmes ('description', 'email') ; le texte est traduit par l'interface.
 export const validateReport = ({ description, reporterEmail }) => {
   const errors = [];
   if (!description || description.trim().length < MIN_DESCRIPTION_LENGTH) {
-    errors.push(`La description doit faire au moins ${MIN_DESCRIPTION_LENGTH} caractères.`);
+    errors.push('description');
   }
   if (reporterEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reporterEmail)) {
-    errors.push("L'adresse e-mail de contact n'est pas valide.");
+    errors.push('email');
   }
   return errors;
 };
@@ -79,9 +80,10 @@ export const sendBugReport = async (report, { config, fetchImpl, download, openU
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(report),
     });
-    if (!response.ok) throw new Error(`Le serveur a refusé le rapport (HTTP ${response.status}).`);
+    if (!response.ok)
+      throw Object.assign(new Error(`HTTP ${response.status}`), { code: 'refused' });
     const receipt = await response.json();
-    if (!receipt?.id) throw new Error("Le serveur n'a pas confirmé la réception du rapport.");
+    if (!receipt?.id) throw Object.assign(new Error('no receipt'), { code: 'noReceipt' });
     return { method: 'server', receiptId: receipt.id };
   }
   const fileName = reportFileName(report);

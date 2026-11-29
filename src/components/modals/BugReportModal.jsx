@@ -7,8 +7,10 @@ import {
   readFileAsDataUrl,
   sendBugReport,
   validateReport,
+  MIN_DESCRIPTION_LENGTH,
 } from '../../utils/bugReport';
 import { getErrorLog } from '../../utils/errorLog';
+import { useTranslation } from '../../i18n/context';
 
 const defaultTransport = {
   fetchImpl: (...args) => fetch(...args),
@@ -26,6 +28,7 @@ const BugReportModal = ({
   transport = defaultTransport,
   context = {},
 }) => {
+  const { t } = useTranslation();
   const [description, setDescription] = useState('');
   const [reporterEmail, setReporterEmail] = useState('');
   const [screenshots, setScreenshots] = useState([]);
@@ -46,7 +49,10 @@ const BugReportModal = ({
     if (rejected.length) {
       setStatus({
         state: 'error',
-        message: `Fichier trop gros (max ${config.maxFileSizeMb} Mo) : ${rejected.map((f) => f.name).join(', ')}`,
+        message: t('bugReport.errorTooBig', {
+          max: config.maxFileSizeMb,
+          files: rejected.map((f) => f.name).join(', '),
+        }),
       });
     }
   };
@@ -54,8 +60,15 @@ const BugReportModal = ({
   const submit = async (event) => {
     event.preventDefault();
     const problems = validateReport({ description, reporterEmail });
-    if (problems.length) return setStatus({ state: 'error', message: problems.join(' ') });
-    setStatus({ state: 'sending', message: 'Envoi en cours…' });
+    if (problems.length) {
+      const messages = problems.map((p) =>
+        t(p === 'email' ? 'bugReport.errorEmail' : 'bugReport.errorDescription', {
+          min: MIN_DESCRIPTION_LENGTH,
+        }),
+      );
+      return setStatus({ state: 'error', message: messages.join(' ') });
+    }
+    setStatus({ state: 'sending', message: t('bugReport.sending') });
     const report = buildBugReport({
       description,
       reporterEmail,
@@ -71,11 +84,17 @@ const BugReportModal = ({
         state: 'sent',
         message:
           result.method === 'server'
-            ? `Rapport reçu par l'équipe (n° ${result.receiptId}). Merci !`
-            : `Rapport ${result.fileName} téléchargé : joins-le à l'e-mail ouvert vers ${result.email}.`,
+            ? t('bugReport.received', { id: result.receiptId })
+            : t('bugReport.downloaded', { file: result.fileName, email: result.email }),
       });
     } catch (error) {
-      setStatus({ state: 'error', message: error.message });
+      setStatus({
+        state: 'error',
+        message:
+          error.code === 'noReceipt'
+            ? t('bugReport.errorNoReceipt')
+            : t('bugReport.errorRefused', { detail: error.message }),
+      });
     }
   };
 
@@ -90,24 +109,26 @@ const BugReportModal = ({
         className="relative bg-stone-900 border-4 border-stone-600 rounded-2xl p-6 w-full max-w-lg mx-4 shadow-2xl flex flex-col gap-3 text-stone-300 max-h-[90vh] overflow-y-auto"
       >
         <h2 className="text-3xl font-bold text-slate-300 uppercase tracking-wider text-center">
-          Discovered a bug?
+          {t('bugReport.discoveredABug')}
         </h2>
-        <p className="text-sm text-stone-400 text-center">Contact : {config.email}</p>
+        <p className="text-sm text-stone-400 text-center">
+          {t('bugReport.contact', { email: config.email })}
+        </p>
 
         <label className="flex flex-col gap-1">
-          What happened?
+          {t('bugReport.whatHappened')}
           <textarea
             data-testid="bug-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
             className={fieldClass}
-            placeholder="Describe what you did and what went wrong"
+            placeholder={t('bugReport.describeWhatYouDid')}
           />
         </label>
 
         <label className="flex flex-col gap-1">
-          Your e-mail (optional)
+          {t('bugReport.yourEMailOptional')}
           <input
             data-testid="bug-email"
             type="email"
@@ -118,7 +139,7 @@ const BugReportModal = ({
         </label>
 
         <label className="flex flex-col gap-1">
-          Screenshots ({screenshots.length}/{config.maxScreenshots})
+          {t('bugReport.screenshots', { n: screenshots.length, max: config.maxScreenshots })}
           <input
             data-testid="bug-screenshots"
             type="file"
@@ -129,7 +150,7 @@ const BugReportModal = ({
         </label>
 
         <label className="flex flex-col gap-1">
-          Other files ({attachments.length})
+          {t('bugReport.otherFiles', { n: attachments.length })}
           <input
             data-testid="bug-attachments"
             type="file"
@@ -145,7 +166,7 @@ const BugReportModal = ({
             checked={includeSaves}
             onChange={(e) => setIncludeSaves(e.target.checked)}
           />
-          Include my game save files
+          {t('bugReport.includeMyGameSave')}
         </label>
         <label className="flex items-center gap-2">
           <input
@@ -154,7 +175,7 @@ const BugReportModal = ({
             checked={includeErrors}
             onChange={(e) => setIncludeErrors(e.target.checked)}
           />
-          Include the error log ({getErrorLog().length})
+          {t('bugReport.includeTheErrorLog', { n: getErrorLog().length })}
         </label>
 
         {status.message && (
@@ -168,14 +189,14 @@ const BugReportModal = ({
 
         <div className="flex gap-3 justify-end">
           <button type="button" onClick={onClose} className="px-4 py-2 rounded bg-stone-700">
-            Close
+            {t('bugReport.close')}
           </button>
           <button
             type="submit"
             disabled={status.state === 'sending'}
             className="px-4 py-2 rounded bg-red-600 text-white font-bold"
           >
-            Send report
+            {t('bugReport.sendReport')}
           </button>
         </div>
       </form>
