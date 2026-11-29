@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, Sparkles, Gift, Maximize, Minimize, Settings, Bug } from 'lucide-react';
 
 // Modules
@@ -1204,7 +1204,7 @@ const App = () => {
 
   const getVisibleItems = () => {
     const items = [];
-    // Generate 7 items: 5 visible cards (offsets -2 to +2) + 2 hidden positions (±3) for smooth entry/exit animation
+    // Generate 7 items: 5 visible cards (offsets -2 to +2) + 2 hidden positions (Â±3) for smooth entry/exit animation
     for (let i = -3; i <= 3; i++) {
       let idx = selectedIndex + i;
       let dataIndex = idx % SKILL_DATA.length;
@@ -1544,7 +1544,7 @@ const App = () => {
               if (offset === 0) return -55; // Center card lowered by 5px (was -60)
               if (Math.abs(offset) === 1) return -30; // Adjacent cards at intermediate height
               if (Math.abs(offset) === 2) return 20; // Outer cards at lowest position
-              return 75; // Hidden positions (±3) - off-screen, continuing the parabolic curve
+              return 75; // Hidden positions (Â±3) - off-screen, continuing the parabolic curve
             };
             const translateY = getVerticalOffset(item.offset);
             // Add subtle rotation for 3D effect - negative values warp outward
@@ -1696,3 +1696,4 @@ const App = () => {
 };
 
 export default App;
+
