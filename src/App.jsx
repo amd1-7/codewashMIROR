@@ -1295,7 +1295,11 @@ const App = () => {
         onClose={() => setIsResetOpen(false)}
         onConfirm={handleReset}
       />
-      <BugReportModal isOpen={isBugReportOpen} onClose={() => setIsBugReportOpen(false)} />
+      <BugReportModal
+        isOpen={isBugReportOpen}
+        onClose={() => setIsBugReportOpen(false)}
+        context={{ profile: currentProfile, theme: activeTheme }}
+      />
 
       {/* Top Right Buttons */}
       {/* Button dimensions: p-3 (12px) + icon(48px) + p-3 (12px) + border-2*2 (4px) = 76px + 8px gap = 84px spacing */}

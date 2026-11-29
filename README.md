@@ -205,14 +205,31 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 
 ## 11. Fonctionnalités ajoutées : comment les utiliser
 
-| Fonctionnalité                     | Où la trouver dans le jeu                                                               | Documentation              |
-| ---------------------------------- | --------------------------------------------------------------------------------------- | -------------------------- |
-| Écran de chargement                | Au démarrage : barre et pourcentage jusqu'à l'ouverture du jeu                          | section 10                 |
-| Thèmes (6, dont Fantasy et Sci-Fi) | Bouton **Themes & Cosmetics** (tiroir de gauche) → **Theme Select**, liste défilable    | `docs/AJOUTER-UN-THEME.md` |
-| Images et sons par thème           | Automatique au changement de thème (fond, dos des cartes, mots du jeu Writing, musique) | ADR 0002                   |
-| Noms neutres des compétences       | Sur chaque carte : Spell Book, Circuits, Workshop, Inventory…                           | D-19                       |
-| Traduction                         | Menu **Settings** (mission #20, en cours de reprise)                                    | —                          |
-| Signalement de bug                 | Bouton **Report a bug** (mission #19, en cours)                                         | —                          |
+| Fonctionnalité                     | Où la trouver dans le jeu                                                                  | Documentation              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------- |
+| Écran de chargement                | Au démarrage : barre et pourcentage jusqu'à l'ouverture du jeu                             | section 10                 |
+| Thèmes (6, dont Fantasy et Sci-Fi) | Bouton **Themes & Cosmetics** (tiroir de gauche) → **Theme Select**, liste défilable       | `docs/AJOUTER-UN-THEME.md` |
+| Images et sons par thème           | Automatique au changement de thème (fond, dos des cartes, mots du jeu Writing, musique)    | ADR 0002                   |
+| Noms neutres des compétences       | Sur chaque carte : Spell Book, Circuits, Workshop, Inventory…                              | D-19                       |
+| Traduction                         | Menu **Settings** (mission #20, en cours de reprise)                                       | —                          |
+| Signalement de bug                 | Bouton 🐞 en bas à droite : description, captures, fichiers, sauvegardes et erreurs joints | section 12 bis, ADR 0004   |
+
+## 12 bis. Signaler un bug (mission #19)
+
+- **Joueur** : bouton 🐞 en bas à droite → décrire le problème, ajouter des captures d'écran ou des
+  fichiers, puis **Send report**. Les sauvegardes du jeu et le journal d'erreurs sont joints
+  (décochables).
+- **Configurer le contact** : créer un fichier `.env` à la racine :
+
+  ```bash
+  VITE_BUG_REPORT_EMAIL=equipe@exemple.com
+  VITE_BUG_REPORT_ENDPOINT=http://localhost:8787/bug-reports
+  ```
+
+  Sans `VITE_BUG_REPORT_ENDPOINT`, le rapport est téléchargé et un e-mail prérempli s'ouvre.
+
+- **Recevoir les rapports** : `node scripts/bug-report-server.mjs` (port 8787). Chaque rapport est
+  rangé dans `bug-reports/<id>.json` ; le joueur voit le numéro de réception.
 
 ## 12. Architecture
 
