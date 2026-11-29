@@ -861,3 +861,23 @@ npx madge --extensions js,jsx --image docs/architecture.svg src/
 # Couverture (après installation du framework de test)
 npx vitest run --coverage
 ```
+## Mesures de fin de phase 1 (knip et jscpd)
+
+- **jscpd src (avant / après)** :
+  - Avant (baseline) : 7 clones / 99 lignes (1,16 %) / 654 tokens (1,47 %)
+  - Après (fin de phase 1) : 6 clones exacts / 107 lignes dupliquées (1,54 %) sur 49 fichiers
+- **npx knip (fin de phase 1)** :
+  - `MenuDrawer_old.jsx` et `assets.js` supprimés (D-03, D-13)
+  - `Unused devDependencies (1)` : `@testing-library/user-event` (D-31)
+  - `Unused exports (14)` : `getItemsForLength`, `formatDisplayName`, `WRITING_ITEMS_BY_LENGTH`, `MOB_KEYS`, `playUISound`, `playMobSay`, `UI_SOUND_NAMES`, `generateMobWithAura`, `recordLoginDate`, `PHANTOM_HUNTER_TIERS`, `COMBINED_LEVEL_TIERS`, `SKILL_MASTERY_TIERS`, `getAllAchievements`, `getAchievementsByCategory`
+```[cite: 8]
+
+Pense aussi à vérifier que **D-03** et **D-13** sont bien écrits en **`Fait`** dans le tableau de `docs/DEBT.md`, puis enregistre avec `Ctrl + S`.
+
+Ensuite, dans PowerShell, pousse ta modification sur ta branche :
+
+```powershell
+git status
+git add docs/DEBT.md
+git commit -m "docs(debt): add phase 1 knip and jscpd metrics and update D-03/D-13"
+git push
