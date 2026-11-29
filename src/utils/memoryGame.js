@@ -9,11 +9,17 @@ export const getMemoryConfig = (difficulty) => {
 
 export const buildMemoryDeck = (pairs, themeData, random = rngRandom) => {
   const shuffledMobs = [...Object.keys(FRIENDLY_MOBS)].sort(() => random() - 0.5);
-  const selectedMobs = shuffledMobs.slice(0, pairs);
-  const deck = [...selectedMobs, ...selectedMobs].sort(() => random() - 0.5);
-  return deck.map((mobKey, i) => ({
-    id: i,
-    color: mobKey,
-    img: getThemeImage(themeData, 'friendly', mobKey),
-  }));
+  // Une paire = une image : deux animaux qui auraient la même image dans un thème ne forment pas
+  // deux paires différentes (sinon le joueur verrait 4 cartes identiques qui ne vont pas ensemble).
+  const seen = new Set();
+  const selected = [];
+  for (const mobKey of shuffledMobs) {
+    const img = getThemeImage(themeData, 'friendly', mobKey);
+    if (seen.has(img)) continue;
+    seen.add(img);
+    selected.push({ color: mobKey, img });
+    if (selected.length === pairs) break;
+  }
+  const deck = [...selected, ...selected].sort(() => random() - 0.5);
+  return deck.map((card, i) => ({ id: i, ...card }));
 };
