@@ -27,3 +27,16 @@ personnages officiels poserait un problème de droits d'auteur.
 - Ajouter un thème ne demande que des données, pas de code (voir `docs/AJOUTER-UN-THEME.md`).
 - Le comportement de Minecraft est inchangé (vérifié par des tests de caractérisation).
 - Risque restant : les noms « K-Pop » et « Pokémon » eux-mêmes. À renommer si le jeu est publié.
+
+## Mise à jour (29/11/2026) : packs CC0 installés
+
+- Les fonds, dos de cartes, monstres, animaux, coffres, objets du jeu Writing, musiques et sons
+  d'interface des thèmes K-Pop, Pokémon, Spy, Fantasy et Sci-Fi viennent **uniquement** de packs
+  Kenney (CC0). Les images précédentes, dont la licence n'était pas sûre, et les logos de marque
+  (`kpop_logo.png`, `pokemon_logo.*`) ont été **supprimés**.
+- Chaque thème a une **réserve** d'images (`assets.pools`) : `getThemeImage` attribue à chaque nom
+  de monstre une image de la réserve, toujours la même (calcul stable sur le nom). Ainsi, aucun
+  thème n'affiche plus d'image Minecraft, sans devoir déclarer les 28 monstres un par un.
+- La licence est rangée dans `public/assets/themes/<thème>/LICENSE.txt`.
+- Vérifié par `src/test/themePacks.test.js` : aucune image Minecraft dans les autres thèmes, tous les
+  fichiers existent, pas de logo de marque.

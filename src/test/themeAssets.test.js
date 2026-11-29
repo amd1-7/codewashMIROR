@@ -18,17 +18,17 @@ describe('getThemeImage (D-xx thèmes, #18)', () => {
   });
 
   it('trouve aussi les boss et mini-boss par défaut', () => {
-    expect(getThemeImage(THEME_CONFIG.kpop, 'mobs', 'Herobrine')).toBe(
+    expect(getThemeImage({ assets: {} }, 'mobs', 'Herobrine')).toBe(
       'assets/mobs/boss/Herobrine.png',
     );
-    expect(getThemeImage(THEME_CONFIG.kpop, 'mobs', 'Ravager')).toBe(
+    expect(getThemeImage({ assets: {} }, 'mobs', 'Ravager')).toBe(
       'assets/mobs/miniboss/ravager.png',
     );
   });
 
   it('gère coffres et mobs amicaux', () => {
-    expect(getThemeImage(THEME_CONFIG.spy, 'chests', 'Barrel')).toBe(CHEST_BLOCKS.Barrel);
-    expect(getThemeImage(THEME_CONFIG.spy, 'friendly', 'Cat')).toBe(FRIENDLY_MOBS.Cat);
+    expect(getThemeImage({ assets: {} }, 'chests', 'Barrel')).toBe(CHEST_BLOCKS.Barrel);
+    expect(getThemeImage({ assets: {} }, 'friendly', 'Cat')).toBe(FRIENDLY_MOBS.Cat);
   });
 
   it('renvoie null pour un nom inconnu ou une catégorie inconnue', () => {

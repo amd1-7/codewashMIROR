@@ -30,6 +30,76 @@ const UI_SOUNDS = {
 // Missing entries fall back to the default (Minecraft) sounds.
 export const THEME_AUDIO = {
   minecraft: {},
+  fantasy: {
+    bgm: [
+      'assets/themes/fantasy/audio/music00.mp3',
+      'assets/themes/fantasy/audio/music04.mp3',
+      'assets/themes/fantasy/audio/music08.mp3',
+    ],
+    ui: {
+      click: 'assets/themes/fantasy/audio/click.mp3',
+      fail: 'assets/themes/fantasy/audio/fail.mp3',
+      levelup: 'assets/themes/fantasy/audio/levelup.mp3',
+      notification: 'assets/themes/fantasy/audio/notification.mp3',
+      successful_hit: 'assets/themes/fantasy/audio/successful_hit.mp3',
+    },
+  },
+  kpop: {
+    bgm: [
+      'assets/themes/kpop/audio/music00.mp3',
+      'assets/themes/kpop/audio/music04.mp3',
+      'assets/themes/kpop/audio/music08.mp3',
+    ],
+    ui: {
+      click: 'assets/themes/kpop/audio/click.mp3',
+      fail: 'assets/themes/kpop/audio/fail.mp3',
+      levelup: 'assets/themes/kpop/audio/levelup.mp3',
+      notification: 'assets/themes/kpop/audio/notification.mp3',
+      successful_hit: 'assets/themes/kpop/audio/successful_hit.mp3',
+    },
+  },
+  pokemon: {
+    bgm: [
+      'assets/themes/pokemon/audio/music00.mp3',
+      'assets/themes/pokemon/audio/music04.mp3',
+      'assets/themes/pokemon/audio/music08.mp3',
+    ],
+    ui: {
+      click: 'assets/themes/pokemon/audio/click.mp3',
+      fail: 'assets/themes/pokemon/audio/fail.mp3',
+      levelup: 'assets/themes/pokemon/audio/levelup.mp3',
+      notification: 'assets/themes/pokemon/audio/notification.mp3',
+      successful_hit: 'assets/themes/pokemon/audio/successful_hit.mp3',
+    },
+  },
+  spy: {
+    bgm: [
+      'assets/themes/spy/audio/music00.mp3',
+      'assets/themes/spy/audio/music04.mp3',
+      'assets/themes/spy/audio/music08.mp3',
+    ],
+    ui: {
+      click: 'assets/themes/spy/audio/click.mp3',
+      fail: 'assets/themes/spy/audio/fail.mp3',
+      levelup: 'assets/themes/spy/audio/levelup.mp3',
+      notification: 'assets/themes/spy/audio/notification.mp3',
+      successful_hit: 'assets/themes/spy/audio/successful_hit.mp3',
+    },
+  },
+  scifi: {
+    bgm: [
+      'assets/themes/scifi/audio/music00.mp3',
+      'assets/themes/scifi/audio/music04.mp3',
+      'assets/themes/scifi/audio/music08.mp3',
+    ],
+    ui: {
+      click: 'assets/themes/scifi/audio/click.mp3',
+      fail: 'assets/themes/scifi/audio/fail.mp3',
+      levelup: 'assets/themes/scifi/audio/levelup.mp3',
+      notification: 'assets/themes/scifi/audio/notification.mp3',
+      successful_hit: 'assets/themes/scifi/audio/successful_hit.mp3',
+    },
+  },
 };
 
 let soundTheme = 'minecraft';

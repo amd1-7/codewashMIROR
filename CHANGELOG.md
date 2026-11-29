@@ -11,6 +11,10 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 
 ### Ajouté
 
+- Packs d'images et de sons libres (Kenney, CC0) pour les 5 thèmes non Minecraft : fonds, dos de
+  cartes, monstres, animaux, coffres, mots du jeu Writing, musiques et sons ; images non libres et
+  logos de marque supprimés (#18).
+
 - `docs/ARCHITECTURE.md` (schéma du système), mesures avant/après et dette restante dans `docs/DEBT.md`.
 - Script `npm run ci` : les mêmes vérifications que la CI, en local.
 

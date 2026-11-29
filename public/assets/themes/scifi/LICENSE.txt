@@ -1,0 +1,29 @@
+Images et sons de ce dossier : Kenney (www.kenney.nl), licence CC0 1.0 (domaine public).
+Packs : Background Elements Redux, Platformer Art Complete, Animal Pack Redux, Robot Pack, Alien UFO Pack,
+Space Shooter Redux, Toon Characters 1, Shooting Gallery, Music Jingles, Interface Sounds.
+Source utilisée : miroir https://github.com/ETdoFresh/kenney.nl
+https://creativecommons.org/publicdomain/zero/1.0/
+
+--- Licence d'origine (exemple, identique pour tous les packs) ---
+
+###############################################################################
+
+
+	Robot pack
+	by Kenney Vleugels for Kenney (www.kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these graphics in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://donate.kenney.nl/
+	Request:  http://request.kenney.nl/
+
+
+###############################################################################
