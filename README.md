@@ -202,3 +202,20 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 - Images : format `.webp` (`cwebp` pour une image fixe, `gif2webp` pour une animation).
 - Une image affichée dès le menu doit être ajoutée à `src/components/loading/criticalAssets.js` pour être préchargée.
 - [Ajouter un thème](docs/AJOUTER-UN-THEME.md)
+
+## 11. Fonctionnalités ajoutées : comment les utiliser
+
+| Fonctionnalité                     | Où la trouver dans le jeu                                                               | Documentation              |
+| ---------------------------------- | --------------------------------------------------------------------------------------- | -------------------------- |
+| Écran de chargement                | Au démarrage : barre et pourcentage jusqu'à l'ouverture du jeu                          | section 10                 |
+| Thèmes (6, dont Fantasy et Sci-Fi) | Bouton **Themes & Cosmetics** (tiroir de gauche) → **Theme Select**, liste défilable    | `docs/AJOUTER-UN-THEME.md` |
+| Images et sons par thème           | Automatique au changement de thème (fond, dos des cartes, mots du jeu Writing, musique) | ADR 0002                   |
+| Noms neutres des compétences       | Sur chaque carte : Spell Book, Circuits, Workshop, Inventory…                           | D-19                       |
+| Traduction                         | Menu **Settings** (mission #20, en cours de reprise)                                    | —                          |
+| Signalement de bug                 | Bouton **Report a bug** (mission #19, en cours)                                         | —                          |
+
+## 12. Architecture
+
+Le schéma et les règles d'organisation du code sont dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Les choix importants sont expliqués dans `docs/adr/` (0001 Vitest, 0002 ressources des thèmes,
+0003 hasard et horloge injectables).
