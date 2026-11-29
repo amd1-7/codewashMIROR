@@ -3,6 +3,7 @@ import SafeImage from '../../ui/SafeImage';
 import { BASE_ASSETS } from '../../../constants/gameData';
 import { getMemoryConfig, buildMemoryDeck } from '../../../utils/memoryGame';
 import { playClick, getSfxVolume } from '../../../utils/soundManager';
+import { random as rngRandom } from '../../../utils/rng';
 
 const playSound = (path) => {
   const audio = new Audio(path);
@@ -10,7 +11,7 @@ const playSound = (path) => {
   audio.play().catch(() => {});
 };
 
-const MemoryGame = ({ difficulty, themeData, onWin, random = Math.random }) => {
+const MemoryGame = ({ difficulty, themeData, onWin, random = rngRandom }) => {
   const { pairs, gridCols } = getMemoryConfig(difficulty);
   const [cards] = useState(() => buildMemoryDeck(pairs, themeData, random));
   const [flippedIndices, setFlippedIndices] = useState([]);

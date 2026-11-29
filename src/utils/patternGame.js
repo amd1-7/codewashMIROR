@@ -1,4 +1,5 @@
 import { DIFFICULTY_CONTENT, BASE_ASSETS } from '../constants/gameData';
+import { random as rngRandom } from './rng';
 
 export const MAX_TEMPO_DELAY = 800;
 export const MIN_TEMPO_DELAY = 200;
@@ -39,14 +40,14 @@ export const getPatternConfig = (difficulty) => {
 const pickColor = (colors, random) => colors[Math.floor(random() * colors.length)];
 
 // Next sequence after a completed round: one more color, or a brand new sequence (difficulty 7).
-export const nextSequence = (sequence, colors, resetSequence, random = Math.random) => {
+export const nextSequence = (sequence, colors, resetSequence, random = rngRandom) => {
   if (resetSequence) {
     return Array.from({ length: sequence.length + 1 }, () => pickColor(colors, random));
   }
   return [...sequence, pickColor(colors, random)];
 };
 
-export const firstSequence = (colors, random = Math.random) => [pickColor(colors, random)];
+export const firstSequence = (colors, random = rngRandom) => [pickColor(colors, random)];
 
 // Damage grows with each completed round.
 export const roundDamage = (rounds) => Math.round(rounds * 1.5);
