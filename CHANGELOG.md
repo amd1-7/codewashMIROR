@@ -49,6 +49,9 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 
 ### Corrigé
 
+- Sons d'interface, de combat et de mobs muets depuis l'origine : mauvais chemins de fichiers (D-32),
+  trouvé par le test automatique du jeu.
+
 - Le thème Spy affichait le fond Minecraft, un logo cassé et un dos de carte manquant (#18).
 - Plantage au démarrage avec une sauvegarde corrompue : lecture sécurisée du localStorage (D-08, #11).
 - Exception au premier lancement quand aucune sauvegarde n'existe (D-30, #13).
