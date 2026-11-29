@@ -1,10 +1,10 @@
-﻿import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import App from "../App";
-import LanguageToggle from "../components/ui/LanguageToggle";
+import { describe, it, expect, beforeEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from '../App';
+import LanguageToggle from '../components/ui/LanguageToggle';
 
-describe("Mission #20 - Traduction FR / EN (D-31)", () => {
+describe('Mission #20 - Traduction FR / EN (D-31)', () => {
   beforeEach(() => {
     localStorage.clear();
   });
@@ -15,10 +15,10 @@ describe("Mission #20 - Traduction FR / EN (D-31)", () => {
       <>
         <LanguageToggle />
         <App />
-      </>
+      </>,
     );
 
-    const toggleBtn = screen.getByRole("button", {
+    const toggleBtn = screen.getByRole('button', {
       name: /changer la langue|switch language/i,
     });
     expect(toggleBtn).toBeInTheDocument();
@@ -26,6 +26,6 @@ describe("Mission #20 - Traduction FR / EN (D-31)", () => {
     await user.click(toggleBtn);
 
     expect(screen.getByText(/settings/i)).toBeInTheDocument();
-    expect(localStorage.getItem("codewash_lang")).toBe("en");
+    expect(localStorage.getItem('codewash_lang')).toBe('en');
   });
 });
