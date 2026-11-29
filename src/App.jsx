@@ -31,7 +31,18 @@ import {
   calculateXPToLevel,
 } from './utils/gameUtils';
 import { getRandomAura } from './utils/mobDisplayUtils';
-import { readJSON, readProfileId } from './utils/storage';
+import {
+  readJSON,
+  readProfileId,
+  readText,
+  writeText,
+  readProfileSave,
+  writeGame,
+  resetProfile,
+  SAVE_KEYS,
+  DEFAULT_PROFILE_NAMES,
+  DEFAULT_PARENT_STATUS,
+} from './utils/storage';
 import {
   BASE_ASSETS,
   THEME_CONFIG,
@@ -79,16 +90,17 @@ const MIC_OFF_TEXT = 'Mic Off';
 const BOSS_HEALING_ANIMATION_DURATION = 600;
 
 const App = () => {
-  const [currentProfile, setCurrentProfile] = useState(() => readProfileId('currentProfile_v1'));
+  const [currentProfile, setCurrentProfile] = useState(() =>
+    readProfileId(SAVE_KEYS.currentProfile),
+  );
   const [profileNames, setProfileNames] = useState(() =>
-    readJSON('heroProfileNames_v1', { 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' }),
+    readJSON(SAVE_KEYS.profileNames, { ...DEFAULT_PROFILE_NAMES }),
   );
   const [parentStatus, setParentStatus] = useState(() =>
-    readJSON('heroParentStatus_v1', { 1: false, 2: false, 3: false }),
+    readJSON(SAVE_KEYS.parentStatus, { ...DEFAULT_PARENT_STATUS }),
   );
   const [playerHealth, setPlayerHealth] = useState(10);
 
-  const getStorageKey = (profileId) => `heroSkills_v23_p${profileId}`;
   const loadSkills = (profileId) => {
     const initial = {};
     // Initialize each skill with level, xp, currentMob, difficulty (1-7), earnedBadges array,
@@ -121,8 +133,7 @@ const App = () => {
         currentBossAura: getRandomAura(), // Aura for boss encounters
       };
     });
-    let saved = localStorage.getItem(getStorageKey(profileId));
-    if (!saved && profileId === 1) saved = localStorage.getItem('heroSkills_v23');
+    const saved = readProfileSave(profileId);
     try {
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -206,10 +217,7 @@ const App = () => {
     return initial;
   };
   const loadTheme = (profileId) => {
-    let saved = localStorage.getItem(getStorageKey(profileId));
-    if (!saved && profileId === 1) {
-      saved = localStorage.getItem('heroSkills_v23');
-    }
+    const saved = readProfileSave(profileId);
     if (!saved) return 'minecraft'; // premier lancement : pas d'erreur
     try {
       return JSON.parse(saved).theme || 'minecraft';
@@ -220,10 +228,7 @@ const App = () => {
   };
 
   const loadStats = (profileId) => {
-    let saved = localStorage.getItem(getStorageKey(profileId));
-    if (!saved && profileId === 1) {
-      saved = localStorage.getItem('heroSkills_v23');
-    }
+    const saved = readProfileSave(profileId);
     if (!saved) return getDefaultStats(); // premier lancement : pas d'erreur
     try {
       const data = JSON.parse(saved);
@@ -256,9 +261,7 @@ const App = () => {
       return { totalLevel, highestLevel, skills: liveSkills, theme: activeTheme };
     }
 
-    const key = getStorageKey(id);
-    let saved = localStorage.getItem(key);
-    if (!saved && id === 1) saved = localStorage.getItem('heroSkills_v23');
+    const saved = readProfileSave(id);
     if (!saved) return null;
     try {
       const data = JSON.parse(saved);
@@ -312,26 +315,29 @@ const App = () => {
 
   // Cosmetics state
   const [selectedBorder, setSelectedBorder] = useState(() => {
-    const saved = localStorage.getItem(`borderEffect_p${currentProfile}`);
+    const saved = readText(SAVE_KEYS.border(currentProfile));
     return saved || 'solid';
   });
   const [borderColor, setBorderColor] = useState(() => {
-    const saved = localStorage.getItem(`borderColor_p${currentProfile}`);
+    const saved = readText(SAVE_KEYS.borderColor(currentProfile));
     return saved || '#FFD700';
   });
 
   useEffect(() => {
-    const dataToSave = { skills: skills, theme: activeTheme, stats: stats };
-    localStorage.setItem(getStorageKey(currentProfile), JSON.stringify(dataToSave));
-    localStorage.setItem('currentProfile_v1', currentProfile);
-    localStorage.setItem('heroProfileNames_v1', JSON.stringify(profileNames));
-    localStorage.setItem('heroParentStatus_v1', JSON.stringify(parentStatus));
+    writeGame({
+      profileId: currentProfile,
+      skills,
+      theme: activeTheme,
+      stats,
+      profileNames,
+      parentStatus,
+    });
   }, [skills, currentProfile, activeTheme, profileNames, parentStatus, stats]);
 
   // Save cosmetics preferences
   useEffect(() => {
-    localStorage.setItem(`borderEffect_p${currentProfile}`, selectedBorder);
-    localStorage.setItem(`borderColor_p${currentProfile}`, borderColor);
+    writeText(SAVE_KEYS.border(currentProfile), selectedBorder);
+    writeText(SAVE_KEYS.borderColor(currentProfile), borderColor);
   }, [selectedBorder, borderColor, currentProfile]);
 
   // Calculate unlocked borders based on earned badges (memoized)
@@ -1033,24 +1039,7 @@ const App = () => {
     }
   };
   const handleReset = () => {
-    // Remove skills data for current profile
-    localStorage.removeItem(getStorageKey(currentProfile));
-    if (currentProfile === 1) localStorage.removeItem('heroSkills_v23');
-
-    // Update parent status in localStorage directly
-    const parentStatusObj = readJSON('heroParentStatus_v1', { 1: false, 2: false, 3: false });
-    parentStatusObj[currentProfile] = false;
-    localStorage.setItem('heroParentStatus_v1', JSON.stringify(parentStatusObj));
-
-    // Update profile name in localStorage directly
-    const profileNamesObj = readJSON('heroProfileNames_v1', {
-      1: 'Player 1',
-      2: 'Player 2',
-      3: 'Player 3',
-    });
-    profileNamesObj[currentProfile] = `Player ${currentProfile}`;
-    localStorage.setItem('heroProfileNames_v1', JSON.stringify(profileNamesObj));
-
+    resetProfile(currentProfile);
     window.location.reload();
   };
 
