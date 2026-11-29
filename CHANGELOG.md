@@ -11,6 +11,9 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 
 ### Ajouté
 
+- `docs/ARCHITECTURE.md` (schéma du système), mesures avant/après et dette restante dans `docs/DEBT.md`.
+- Script `npm run ci` : les mêmes vérifications que la CI, en local.
+
 - Thèmes **Fantasy** et **Sci-Fi** (#18).
 - Sons et musique propres à chaque thème, avec repli sur les sons Minecraft (#18).
 - Guide `docs/AJOUTER-UN-THEME.md` pour ajouter un thème sans coder, et ADR 0002 (#18).
@@ -23,6 +26,13 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 - Spécifications des 4 missions retenues dans `docs/missions/` : **Translation**, **Themes**, **Improve performance** et **New game** (avec critères de réussite et dettes liées selon §6.4 de `docs/DEBT.md`).
 
 ### Modifié
+
+- Refactoring de `SkillCard` (D-02) : mini-jeux Memory et Patterns, saisies Math/Writing et style
+  extraits ; complexité 107 → 62.
+- Règles de combat pures dans `utils/combat.js` (D-01) ; sauvegarde centralisée dans
+  `utils/storage.js` (D-06) ; hasard et horloge injectables dans `utils/rng.js` (D-20, ADR 0003).
+- Seuils de couverture relevés (lignes 72 %) ; analyse statique `knip` + `jscpd` dans la CI.
+- Jeu Writing par thème, boîte d'image commune, noms neutres des compétences (D-19).
 
 - Toutes les images des mobs, coffres et cartes Memory passent par `getThemeImage` (#18).
   La complexité de `SkillCard` passe de 107 à 98.
