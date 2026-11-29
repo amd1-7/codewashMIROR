@@ -219,3 +219,13 @@ Avec Brave ou un Chrome installé ailleurs, définir d'abord `CHROME_PATH` (par 
 Le schéma et les règles d'organisation du code sont dans [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 Les choix importants sont expliqués dans `docs/adr/` (0001 Vitest, 0002 ressources des thèmes,
 0003 hasard et horloge injectables).
+
+## 13. Crédits et licences
+
+| Ressources                                                                 | Auteur                                                                                                                                                                                                                               | Licence                                                                        | Où                                         |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------ |
+| Images, musiques et sons des thèmes K-Pop, Pokémon, Spy, Fantasy et Sci-Fi | [Kenney](https://www.kenney.nl) (packs Background Elements Redux, Platformer Art Complete, Animal Pack Redux, Robot Pack, Alien UFO Pack, Space Shooter Redux, Toon Characters 1, Shooting Gallery, Music Jingles, Interface Sounds) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domaine public) | `public/assets/themes/<thème>/LICENSE.txt` |
+| Images, sons et noms du thème Minecraft                                    | Mojang Studios                                                                                                                                                                                                                       | **Non libres** : ressources du jeu d'origine, gardées telles quelles           | Voir `docs/DEBT.md`, dette restante        |
+
+Les noms « K-Pop Demon Hunters » et « Pokemon » sont des marques : seules des images libres et
+génériques sont utilisées pour ces thèmes (ADR 0002).
