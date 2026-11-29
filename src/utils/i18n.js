@@ -1,36 +1,36 @@
-﻿const STORAGE_KEY = "codewash_lang";
+const STORAGE_KEY = 'codewash_lang';
 
 export const TRANSLATIONS = {
   fr: {
-    langSwitchLabel: "EN",
-    langAriaLabel: "Changer la langue",
-    play: "Jouer",
-    newGame: "Nouvelle partie",
-    settings: "Paramètres",
-    achievements: "Succès",
+    langSwitchLabel: 'EN',
+    langAriaLabel: 'Changer la langue',
+    play: 'Jouer',
+    newGame: 'Nouvelle partie',
+    settings: 'Paramètres',
+    achievements: 'Succès',
   },
   en: {
-    langSwitchLabel: "FR",
-    langAriaLabel: "Switch language",
-    play: "Play",
-    newGame: "New Game",
-    settings: "Settings",
-    achievements: "Achievements",
+    langSwitchLabel: 'FR',
+    langAriaLabel: 'Switch language',
+    play: 'Play',
+    newGame: 'New Game',
+    settings: 'Settings',
+    achievements: 'Achievements',
   },
 };
 
 export function getSavedLanguage() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === "en" ? "en" : "fr";
+    return saved === 'en' ? 'en' : 'fr';
   } catch {
-    return "fr";
+    return 'fr';
   }
 }
 
 export function saveLanguage(lang) {
   try {
-    localStorage.setItem(STORAGE_KEY, lang === "en" ? "en" : "fr");
+    localStorage.setItem(STORAGE_KEY, lang === 'en' ? 'en' : 'fr');
   } catch {
     // ignore storage errors
   }
