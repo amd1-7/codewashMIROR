@@ -25,7 +25,6 @@ import {
   generateMathProblem,
   getReadingWord,
   getWordForDifficulty,
-  calculateDamage,
   calculateMobHealth,
   calculateXPReward,
   calculateXPToLevel,
@@ -72,10 +71,10 @@ import {
   getDefaultStats,
   getNewlyUnlockedAchievements,
   getNewTierAchievements,
-  addUniqueToArray,
   isAchievementUnlocked,
 } from './utils/achievementUtils';
 import { random, todayISO } from './utils/rng';
+import { computeHit, xpForHit, recordDefeat, applyDeathPenalty } from './utils/combat';
 
 // Parent verification privilege constants
 const PARENT_PRIVILEGE_LEVEL = 200;
@@ -558,20 +557,10 @@ const App = () => {
 
           // Reduce player level by 1 for the active skill (minimum level 1)
           if (battlingSkillId) {
-            setSkills((prev) => {
-              const current = prev[battlingSkillId];
-              const newLevel = Math.max(1, current.level - 1);
-              const currentDiff = current.difficulty || 1;
-              return {
-                ...prev,
-                [battlingSkillId]: {
-                  ...current,
-                  level: newLevel,
-                  lostLevel: current.level > 1, // Only true if we actually lost a level
-                  recoveryDifficulty: Math.max(1, currentDiff - 1),
-                },
-              };
-            });
+            setSkills((prev) => ({
+              ...prev,
+              [battlingSkillId]: applyDeathPenalty(prev[battlingSkillId]),
+            }));
           }
 
           // End battle after short delay
@@ -596,20 +585,8 @@ const App = () => {
     const playerLevel = currentSkillState.level;
     const currentMobName = currentSkillState.currentMob;
 
-    // Calculate damage using new RPG formulas
-    const damage = calculateDamage(playerLevel, skillDifficulty);
-
-    // Get encounter type for current level
-    const encounterType = getEncounterType(playerLevel);
-
-    // Cleaning/memory/miniboss are defeated in single hit
-    const isMiniboss = encounterType === 'miniboss' && skillConfig.id !== 'cleaning';
-    const isInstantDefeat =
-      skillConfig.id === 'cleaning' || skillConfig.id === 'memory' || isMiniboss;
-    const actualDamage = isInstantDefeat ? currentSkillState.mobHealth : damage;
-
-    // Determine if this hit will defeat the mob
-    const willDefeatMob = currentSkillState.mobHealth - actualDamage <= 0;
+    const hit = computeHit(skillId, currentSkillState);
+    const { actualDamage, willDefeatMob } = hit;
 
     // Show damage numbers and play sounds
     if (skillConfig.id !== 'memory') {
@@ -657,61 +634,12 @@ const App = () => {
       let newMinibossAura = current.currentMinibossAura;
       let newBossAura = current.currentBossAura;
 
-      // Calculate XP reward for this hit
-      // Total XP is split evenly among all hits required to defeat the mob
       const totalXPReward = calculateXPReward(skillDifficulty, playerLevel);
-      // For instant-defeat mobs (miniboss, cleaning, memory), actualDamage = full health, so hitsToKill = 1
-      // For regular mobs, actualDamage = damage, so hitsToKill = mobMaxHealth / damage
-      const effectiveDamage = isInstantDefeat ? current.mobMaxHealth : damage;
-      const hitsToKill = Math.ceil(current.mobMaxHealth / effectiveDamage);
-      const xpPerHit = Math.floor(totalXPReward / hitsToKill);
+      newXp += xpForHit(current, hit, totalXPReward);
 
-      // If this hit doesn't defeat the mob, award partial XP
-      // If this hit defeats the mob, award any remaining XP (to account for rounding)
-      const willDefeatMobInUpdate = newMobHealth <= 0;
-      if (!willDefeatMobInUpdate) {
-        // Award partial XP for non-killing hit
-        newXp += xpPerHit;
-      }
-
-      // Mob defeated!
       if (newMobHealth <= 0) {
-        // Calculate remaining XP to award (total - already awarded)
-        const hitsDealt = Math.ceil((current.mobMaxHealth - current.mobHealth) / effectiveDamage);
-        const xpAlreadyAwarded = hitsDealt * xpPerHit;
-        const remainingXP = totalXPReward - xpAlreadyAwarded;
-        newXp += remainingXP;
-
-        // Track stats for mob defeat
-        const encounterType = getEncounterType(current.level);
         setStats((prevStats) => {
-          const newStats = { ...prevStats };
-
-          // Increment battle session counter
-          newStats.battlesThisSession = (newStats.battlesThisSession || 0) + 1;
-
-          if (encounterType === 'boss') {
-            // Boss defeated
-            newStats.totalBossesDefeated = (newStats.totalBossesDefeated || 0) + 1;
-            newStats.uniqueBossesDefeated = addUniqueToArray(
-              newStats.uniqueBossesDefeated || [],
-              current.currentBoss,
-            );
-          } else if (encounterType === 'miniboss') {
-            // Miniboss defeated
-            newStats.totalMinibossesDefeated = (newStats.totalMinibossesDefeated || 0) + 1;
-            newStats.uniqueMinibossesDefeated = addUniqueToArray(
-              newStats.uniqueMinibossesDefeated || [],
-              current.currentMiniboss,
-            );
-          } else {
-            // Regular mob defeated
-            newStats.totalMobsDefeated = (newStats.totalMobsDefeated || 0) + 1;
-            newStats.uniqueMobsDefeated = addUniqueToArray(
-              newStats.uniqueMobsDefeated || [],
-              current.currentMob,
-            );
-          }
+          const newStats = recordDefeat(prevStats, current);
 
           // Check achievements after stats update
           setTimeout(() => {
