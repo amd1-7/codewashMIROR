@@ -4,6 +4,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue (`#n`).
 
 ## [Non publié]
+- Suppression du doublon `docs/runbook.md` et mise à jour des dettes D-03, D-13, D-29 et D-31 dans `docs/DEBT.md`.
+- Ajout des mesures de fin de phase 1 (`knip` et `jscpd`) dans `docs/DEBT.md`.
+- Vérification et couverture par tests de la règle du mini-boss de niveau 10 (D-29).
 
 ### Ajouté
 
