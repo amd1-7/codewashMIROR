@@ -1,3 +1,4 @@
+import { readText, writeText } from './storage';
 const STORAGE_KEY = 'codewash_lang';
 
 export const TRANSLATIONS = {
@@ -21,7 +22,7 @@ export const TRANSLATIONS = {
 
 export function getSavedLanguage() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = readText(STORAGE_KEY);
     return saved === 'en' ? 'en' : 'fr';
   } catch {
     return 'fr';
@@ -30,7 +31,7 @@ export function getSavedLanguage() {
 
 export function saveLanguage(lang) {
   try {
-    localStorage.setItem(STORAGE_KEY, lang === 'en' ? 'en' : 'fr');
+    writeText(STORAGE_KEY, lang === 'en' ? 'en' : 'fr');
   } catch {
     // ignore storage errors
   }
