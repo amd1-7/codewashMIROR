@@ -10,12 +10,17 @@ import {
   DIFFICULTY_CONTENT,
   HOMOPHONES,
 } from '../../constants/gameData';
-import { getSfxVolume } from '../../utils/soundManager';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
-import { getThemeImage } from '../../utils/themeAssets';
+import {
+  getLevelStyle,
+  getBorderEffect,
+  getButtonStyle,
+  getMobDisplay,
+} from '../../utils/skillCardStyle';
 import MemoryGame from './games/MemoryGame';
 import PatternGame from './games/PatternGame';
+import AnswerInput from './games/AnswerInput';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
@@ -44,12 +49,9 @@ const SkillCard = ({
   borderColor,
   bossHealing,
 }) => {
-  const [mathInput, setMathInput] = useState('');
   const [isHit, setIsHit] = useState(false);
-  const [isWrong, setIsWrong] = useState(false);
   const [isReadingWrong, setIsReadingWrong] = useState(false);
   const prevDamageCount = useRef(0);
-  const inputRef = useRef(null);
   const readingWordRef = useRef(null);
   const prevSpokenTextRef = useRef('');
 
@@ -67,82 +69,18 @@ const SkillCard = ({
   const mobMaxHealth = data.mobMaxHealth || 100;
   const hpPercent = Math.round((mobHealth / mobMaxHealth) * 100);
 
-  let borderClass = 'border-stone-500';
-  let levelTextColor = 'text-white';
-  if (data.level >= 20) {
-    levelTextColor = 'text-amber-700';
-    borderClass = 'border-wood';
-  }
-  if (data.level >= 40) {
-    levelTextColor = 'text-stone-400';
-    borderClass = 'border-stone';
-  }
-  if (data.level >= 60) {
-    levelTextColor = 'text-yellow-400';
-    borderClass = 'border-gold';
-  }
-  if (data.level >= 80) {
-    levelTextColor = 'text-gray-200';
-    borderClass = 'border-iron';
-  }
-  if (data.level >= 100) {
-    levelTextColor = 'text-emerald-400';
-    borderClass = 'border-emerald';
-  }
-  if (data.level >= 120) {
-    levelTextColor = 'text-cyan-300';
-    borderClass = 'border-diamond';
-  }
-  if (data.level >= 140) {
-    levelTextColor = 'text-gray-500';
-    borderClass = 'border-netherite';
-  }
-  if (data.level >= 160) {
-    levelTextColor = 'text-rainbow';
-    borderClass = 'border-netherite';
-  }
+  const { levelTextColor, borderClass } = getLevelStyle(data.level);
 
-  // Apply selected border effect if this is the center card
-  let appliedBorderEffect = '';
-  let borderStyle = {};
-  if (isCenter && selectedBorder) {
-    if (selectedBorder === 'solid' || selectedBorder === 'solid-picker') {
-      appliedBorderEffect = '';
-      // For 'solid', use locked yellow color; for 'solid-picker', use custom color
-      const effectiveColor = selectedBorder === 'solid' ? '#FFD700' : borderColor || '#FFD700';
-      borderStyle = {
-        borderColor: effectiveColor,
-        boxShadow: `0 0 20px ${effectiveColor}, 0 0 40px ${effectiveColor}`,
-      };
-    } else {
-      appliedBorderEffect = `border-effect-${selectedBorder}`;
-      if (selectedBorder === 'gradient' || selectedBorder === 'sparkle') {
-        borderStyle = { '--border-color': borderColor || '#FFD700' };
-      }
-    }
-  }
+  const { effectClass: appliedBorderEffect, style: borderStyle } = getBorderEffect(
+    isCenter,
+    selectedBorder,
+    borderColor,
+  );
 
   const skillThemeConfig = themeData.skills[config.id] || {};
   const skillName = skillThemeConfig.name || config.name;
 
-  // Determine valid mob source and display name based on skill type
-  let mobSrc;
-  let displayMobName = mobName;
-
-  if (config.id === 'memory') {
-    mobSrc = 'assets/skills/farm_icon.png';
-  } else if (config.id === 'cleaning') {
-    mobSrc =
-      getThemeImage(themeData, 'chests', mobName) ||
-      getThemeImage(themeData, 'mobs', mobName) ||
-      BASE_ASSETS.axolotls.Pink;
-  } else {
-    mobSrc = getThemeImage(themeData, 'mobs', mobName);
-    if (!mobSrc) {
-      displayMobName = 'Zombie';
-      mobSrc = getThemeImage(themeData, 'mobs', 'Zombie') || BASE_ASSETS.axolotls.Pink;
-    }
-  }
+  const { mobSrc, name: displayMobName } = getMobDisplay(config.id, mobName, themeData);
 
   // Add aura adjective to mob name when battling
   const displayMobNameWithAura =
@@ -156,46 +94,7 @@ const SkillCard = ({
 
   const gemStyle = {};
 
-  // Extract button colors from config.colorStyle to match card background
-  const getButtonStyle = () => {
-    const gradientMatch = config.colorStyle?.background?.match(/#([a-fA-F0-9]{6})/g);
-    if (gradientMatch && gradientMatch.length >= 2) {
-      const fromColor = gradientMatch[0];
-      const toColor = gradientMatch[1];
-      // Create a darker shadow color from the 'to' color
-      const darkenColor = (hex) => {
-        const r = Math.max(0, parseInt(hex.slice(1, 3), 16) - 40);
-        const g = Math.max(0, parseInt(hex.slice(3, 5), 16) - 40);
-        const b = Math.max(0, parseInt(hex.slice(5, 7), 16) - 40);
-        return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
-      };
-      const shadowColor = darkenColor(toColor);
-      return {
-        background: `linear-gradient(to bottom, ${fromColor}, ${toColor})`,
-        boxShadow: `0 6px 0 ${shadowColor}`,
-        borderColor: fromColor,
-      };
-    }
-    return {
-      background: 'linear-gradient(to bottom, #7e22ce, #581c87)',
-      boxShadow: '0 6px 0 #581c87',
-      borderColor: '#a855f7',
-    };
-  };
-
-  const buttonStyle = getButtonStyle();
-
-  // Helper function to play mismatch sound with proper volume
-  const playMismatch = () => {
-    const audio = new Audio(BASE_ASSETS.audio.mismatch);
-    audio.volume = getSfxVolume();
-    audio.play().catch(() => {});
-  };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- comportement d'origine conservé (D-23)
-    setMathInput('');
-  }, [challenge]);
+  const buttonStyle = getButtonStyle(config.colorStyle);
 
   useEffect(() => {
     if (damageNumbers.length > prevDamageCount.current) {
@@ -390,112 +289,13 @@ const SkillCard = ({
                         </div>
                       )}
                     </div>
-                    {config.challengeType === 'math' && (
-                      <div className="relative w-full flex justify-center">
-                        <input
-                          ref={inputRef}
-                          type="text"
-                          inputMode="numeric"
-                          pattern="[0-9]*"
-                          value={mathInput}
-                          onChange={(e) => {
-                            const val = e.target.value.replace(/[^0-9-]/g, '');
-                            setMathInput(val);
-                            if (val === String(challenge?.answer)) {
-                              onMathSubmit(val);
-                              setMathInput('');
-                            } else if (val.length === String(challenge?.answer).length) {
-                              setIsWrong(true);
-                              playMismatch();
-                              onMathSubmit('WRONG');
-                              setTimeout(() => {
-                                setIsWrong(false);
-                                setMathInput('');
-                                setTimeout(() => inputRef.current?.focus(), 10);
-                              }, 500);
-                            }
-                          }}
-                          className="absolute inset-0 opacity-0 cursor-pointer"
-                          autoFocus
-                          maxLength={String(challenge?.answer).length}
-                          disabled={isWrong}
-                        />
-                        <div className={`flex gap-2 ${isWrong ? 'animate-shake' : ''}`}>
-                          {String(challenge?.answer)
-                            .split('')
-                            .map((char, i) => (
-                              <div
-                                key={i}
-                                className={`w-10 h-12 border-b-4 flex items-center justify-center text-2xl font-mono font-bold text-white bg-black/20 rounded-t ${isWrong ? 'border-red-500 bg-red-900/30' : i < mathInput.length ? 'border-green-500' : 'border-gray-600'}`}
-                              >
-                                {mathInput[i] || ''}
-                              </div>
-                            ))}
-                        </div>
-                      </div>
-                    )}
-                    {config.challengeType === 'writing' && (
-                      <div className="relative w-full flex justify-center">
-                        <input
-                          ref={inputRef}
-                          type="text"
-                          value={mathInput}
-                          onChange={(e) => {
-                            const val = e.target.value.toUpperCase().replace(/\s/g, '');
-                            setMathInput(val);
-                            const answerNoSpaces = challenge?.answer.replace(/\s/g, '');
-                            if (val === answerNoSpaces) {
-                              onMathSubmit(val);
-                              setMathInput('');
-                            } else if (val.length === answerNoSpaces.length) {
-                              setIsWrong(true);
-                              playMismatch();
-                              setTimeout(() => {
-                                setIsWrong(false);
-                                setMathInput('');
-                                setTimeout(() => inputRef.current?.focus(), 10);
-                              }, 500);
-                            }
-                          }}
-                          className="absolute inset-0 opacity-0 cursor-pointer"
-                          autoFocus
-                          maxLength={challenge?.answer.replace(/\s/g, '').length}
-                          disabled={isWrong}
-                        />
-                        <div
-                          className={`flex gap-1 flex-wrap justify-center ${isWrong ? 'animate-shake' : ''}`}
-                        >
-                          {(() => {
-                            const answerNoSpaces = challenge?.answer.replace(/\s/g, '');
-                            const answerLength = answerNoSpaces.length;
-                            return challenge?.answer.split('').map((char, i) => {
-                              if (char === ' ') {
-                                return (
-                                  <div
-                                    key={i}
-                                    className={`${answerLength > 6 ? 'w-7' : 'w-10'}`}
-                                  ></div>
-                                );
-                              }
-                              // Calculate input index by counting non-space characters before this position
-                              let inputIndex = 0;
-                              for (let j = 0; j < i; j++) {
-                                if (challenge?.answer[j] !== ' ') {
-                                  inputIndex++;
-                                }
-                              }
-                              return (
-                                <div
-                                  key={i}
-                                  className={`${answerLength > 6 ? 'w-7 h-9 text-lg' : 'w-10 h-12 text-2xl'} border-b-4 flex items-center justify-center font-mono font-bold text-white bg-black/20 rounded-t ${isWrong ? 'border-red-500 bg-red-900/30' : inputIndex < mathInput.length ? 'border-green-500' : 'border-gray-600'}`}
-                                >
-                                  {mathInput[inputIndex] || ''}
-                                </div>
-                              );
-                            });
-                          })()}
-                        </div>
-                      </div>
+                    {(config.challengeType === 'math' || config.challengeType === 'writing') && (
+                      <AnswerInput
+                        key={`${challenge?.question}-${challenge?.answer}`}
+                        mode={config.challengeType}
+                        answer={challenge?.answer}
+                        onSubmit={onMathSubmit}
+                      />
                     )}
                     {config.challengeType === 'reading' && (
                       <button
