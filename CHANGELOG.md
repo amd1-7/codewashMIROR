@@ -11,6 +11,10 @@ Chaque entrée renvoie à sa dette (`D-xx`, voir `docs/DEBT.md`) ou à son issue
 
 ### Ajouté
 
+- Rapport de bug complet (#19) : description, captures, fichiers, sauvegardes et journal d'erreurs ;
+  contact configurable (`.env`) ; envoi au serveur avec accusé de réception ou par e-mail + fichier ;
+  serveur de réception `scripts/bug-report-server.mjs` ; ADR 0004.
+
 - Packs d'images et de sons libres (Kenney, CC0) pour les 5 thèmes non Minecraft : fonds, dos de
   cartes, monstres, animaux, coffres, mots du jeu Writing, musiques et sons ; images non libres et
   logos de marque supprimés (#18).

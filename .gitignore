@@ -4,3 +4,5 @@ dist-electron/
 coverage/
 .DS_Store
 *.pdfcoverage/
+bug-reports/
+.env
