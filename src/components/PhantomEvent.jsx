@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { HOSTILE_MOBS } from '../constants/gameData';
 import { playSuccessfulHit } from '../utils/soundManager';
+import { random, now as clockNow } from '../utils/rng';
 
 const PHANTOM_COOLDOWN_KEY = 'phantomEvent_lastSpawn_v1';
 const MIN_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
@@ -19,18 +20,17 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
   // Schedule the next phantom spawn
   const scheduleNextSpawn = useCallback(() => {
     const lastSpawn = parseInt(localStorage.getItem(PHANTOM_COOLDOWN_KEY) || '0', 10);
-    const now = Date.now();
+    const now = clockNow();
     const timeSinceLastSpawn = now - lastSpawn;
 
     // Calculate how long until we can spawn again
     let delay;
     if (timeSinceLastSpawn >= MIN_COOLDOWN_MS) {
       // Cooldown has passed, spawn after a random delay (0 to 5 minutes)
-      delay = Math.random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
+      delay = random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
     } else {
       // Wait for minimum cooldown plus some random extra time
-      delay =
-        MIN_COOLDOWN_MS - timeSinceLastSpawn + Math.random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
+      delay = MIN_COOLDOWN_MS - timeSinceLastSpawn + random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
     }
 
     if (timeoutRef.current) {
@@ -47,13 +47,13 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
   // Spawn the phantom
   const spawnPhantom = useCallback(() => {
     // Randomly choose direction
-    const startFromLeft = Math.random() > 0.5;
+    const startFromLeft = random() > 0.5;
     setFromLeft(startFromLeft);
     setClicked(false);
     setIsActive(true);
 
     // Record spawn time
-    localStorage.setItem(PHANTOM_COOLDOWN_KEY, Date.now().toString());
+    localStorage.setItem(PHANTOM_COOLDOWN_KEY, clockNow().toString());
 
     // Set timeout for when phantom reaches the other side
     if (flightTimeoutRef.current) {

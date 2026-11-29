@@ -1,5 +1,6 @@
 import { beforeEach, afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
+import { setRandomSource, setClock } from '../utils/rng';
 
 /* ------------------------------------------------------------------ */
 /* 1. jest-dom                                                         */
@@ -95,6 +96,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  setRandomSource();
+  setClock();
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();

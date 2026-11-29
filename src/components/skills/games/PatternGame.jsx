@@ -10,6 +10,7 @@ import {
   firstSequence,
   roundDamage,
 } from '../../../utils/patternGame';
+import { random as rngRandom } from '../../../utils/rng';
 
 const playSound = (path, onError) => {
   const audio = new Audio(path);
@@ -29,7 +30,7 @@ const axolotlPosition = (index, total) => {
   return { left: 120 + radius * Math.cos(angle) - 40, top: 120 + radius * Math.sin(angle) - 40 };
 };
 
-const PatternGame = ({ difficulty, onHit, random = Math.random }) => {
+const PatternGame = ({ difficulty, onHit, random = rngRandom }) => {
   const { colors, resetSequence } = useMemo(() => getPatternConfig(difficulty), [difficulty]);
   const [sequence, setSequence] = useState([]);
   const [playerIndex, setPlayerIndex] = useState(0);
