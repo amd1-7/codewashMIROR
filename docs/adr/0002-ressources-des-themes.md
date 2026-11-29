@@ -35,8 +35,9 @@ personnages officiels poserait un problème de droits d'auteur.
   Kenney (CC0). Les images précédentes, dont la licence n'était pas sûre, et les logos de marque
   (`kpop_logo.png`, `pokemon_logo.*`) ont été **supprimés**.
 - Chaque thème a une **réserve** d'images (`assets.pools`) : `getThemeImage` attribue à chaque nom
-  de monstre une image de la réserve, toujours la même (calcul stable sur le nom). Ainsi, aucun
+  de monstre une image de la réserve, toujours la même (le n-ième monstre reçoit la n-ième image de la réserve, ce qui utilise toute la réserve). Ainsi, aucun
   thème n'affiche plus d'image Minecraft, sans devoir déclarer les 28 monstres un par un.
 - La licence est rangée dans `public/assets/themes/<thème>/LICENSE.txt`.
+- Memory : une paire = une image, jamais deux paires différentes avec la même image.
 - Vérifié par `src/test/themePacks.test.js` : aucune image Minecraft dans les autres thèmes, tous les
   fichiers existent, pas de logo de marque.

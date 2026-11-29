@@ -67,3 +67,13 @@ describe('Minecraft reste inchangé (caractérisation)', () => {
     expect(getThemeImage(THEME_CONFIG.minecraft, 'friendly', 'Cat')).toBe(FRIENDLY_MOBS.Cat);
   });
 });
+
+describe('Memory : jamais deux paires avec la même image (#18)', () => {
+  it.each(THEMES)('%s : 10 paires distinctes à la difficulté maximale', async (id) => {
+    const { buildMemoryDeck } = await import('../utils/memoryGame');
+    const deck = buildMemoryDeck(10, THEME_CONFIG[id]);
+    const images = new Set(deck.map((c) => c.img));
+    expect(images.size).toBe(10);
+    expect(deck).toHaveLength(20);
+  });
+});
